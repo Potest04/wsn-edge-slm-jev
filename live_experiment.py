@@ -14,9 +14,10 @@ import sys
 import tempfile
 
 from benchmark import digest, wait_server
-from cooja import config, parse
+from cooja import TOPOLOGIES, config, parse
 from edge import ALERT_DEADLINE_S, IPV6_UDP_BYTES, ZONE_ID, load_trace
-from live_gateway import CONTEXT_POLICIES, LiveGateway, MAX_LINE_BYTES, POLICIES, WINDOW_MS
+from live_gateway import LiveGateway, MAX_LINE_BYTES, POLICIES, WINDOW_MS, log
+from operator_control import DYNAMIC_POLICY, OperatorControl
 from semantic import LocalScorer
 
 
@@ -42,7 +43,9 @@ def validate(trial, policy):
     if len(trace) != 240 or len(generated) != len(trace):
         raise ValueError("Expected 48 samples from each of the five sensors")
     first, last = generated[0], generated[-1]
-    wall_span = (last["source_wall_ms"] - first["source_wall_ms"]) / 1000
+    monotonic = "source_ns" in first
+    clock_key, clock_ticks_per_s = ("source_ns", 1e9) if monotonic else ("source_wall_ms", 1000)
+    wall_span = (last[clock_key] - first[clock_key]) / clock_ticks_per_s
     sim_span = (last["sim_us"] - first["sim_us"]) / 1e6
     if abs(wall_span - sim_span) > 0.5:
         raise ValueError(f"Workload was not paced at ~1× speed ({wall_span=}, {sim_span=})")
@@ -68,7 +71,8 @@ def validate(trial, policy):
         if received["temp_centi"] != round(reading.temperature_c * 100):
             raise ValueError(f"Incorrect alert payload for {key}")
         gateway_to_receiver = (received["receipt_ns"] - source["ingress_ns"]) / 1e6
-        wall_end_to_end = (received["receipt_wall_ns"] / 1e6) - source["source_wall_ms"]
+        wall_end_to_end = ((received["receipt_ns"] - source["source_ns"]) / 1e6 if monotonic else
+                           (received["receipt_wall_ns"] / 1e6) - source["source_wall_ms"])
         if not (0 <= gateway_to_receiver <= ALERT_DEADLINE_S * 1000
                 and 0 <= wall_end_to_end <= ALERT_DEADLINE_S * 1000):
             raise ValueError(f"End-to-end hard alert missed its deadline: {key}")
@@ -159,7 +163,8 @@ async def stop(process):
             await process.wait()
 
 
-async def run_trial(trial, contiki, seed, policy, scorer, java_home, *, profile=None, effective_ms=0):
+async def run_trial(trial, contiki, seed, policy, scorer, java_home, *, profile=None, effective_ms=0,
+                    topology="mesh", rx_ratio=1.0, operator_model_port=None, operator_driver=None):
     trial.mkdir()
     with tempfile.TemporaryDirectory(prefix="wsn-live-") as temp, (
         trial / "gateway.jsonl"
@@ -186,11 +191,11 @@ async def run_trial(trial, contiki, seed, policy, scorer, java_home, *, profile=
             bridge_port = bridge.sockets[0].getsockname()[1]
             script = (ROOT / "live-cooja.js").read_text().replace("BRIDGE_PORT", str(bridge_port))
             scenario = stage / "live.csc"
-            config(scenario, "mesh", seed, 1, 1, script=script, live_burst=True)
+            config(scenario, topology, seed, rx_ratio, 1, script=script, live_burst=True)
             env = {**os.environ, "JAVA_HOME": str(java_home),
                    "PATH": f"{java_home / 'bin'}:{os.environ['PATH']}"}
             simulator = await asyncio.create_subprocess_exec(
-                "./gradlew", "--console=plain", "--no-watch-fs", "run",
+                "./gradlew", "--console=plain", "--no-watch-fs", "--stacktrace", "run",
                 f"--args=--no-gui --contiki={contiki} --logdir={stage} {scenario}",
                 cwd=contiki / "tools" / "cooja", env=env, stdout=cooja_log, stderr=cooja_log,
             )
@@ -203,8 +208,23 @@ async def run_trial(trial, contiki, seed, policy, scorer, java_home, *, profile=
                     raise RuntimeError(f"Cooja exited before connection. Inspect {trial / 'cooja.log'}")
                 reader, writer = connected.result()
                 try:
-                    gateway = LiveGateway(policy, receiver_port, audit, scorer, profile, effective_ms)
-                    await asyncio.wait_for(gateway.run(reader), 40)
+                    if policy == DYNAMIC_POLICY:
+                        def operator_audit(event, **fields):
+                            log(audit, event, **fields)
+
+                        operator = OperatorControl(operator_audit, operator_model_port)
+                        control_path = stage / "operator" / "control.sock"
+                        async with await operator.serve(control_path):
+                            gateway = LiveGateway(policy, receiver_port, audit, operator=operator)
+                            async with asyncio.TaskGroup() as tasks:
+                                tasks.create_task(asyncio.wait_for(gateway.run(reader), 40))
+                                if operator_driver:
+                                    tasks.create_task(operator_driver(control_path))
+                                else:
+                                    print(f"Operator socket: {control_path}", flush=True)
+                    else:
+                        gateway = LiveGateway(policy, receiver_port, audit, scorer, profile, effective_ms)
+                        await asyncio.wait_for(gateway.run(reader), 40)
                 finally:
                     writer.close()
                     await writer.wait_closed()
@@ -219,7 +239,7 @@ async def run_trial(trial, contiki, seed, policy, scorer, java_home, *, profile=
             await bridge.wait_closed()
             await stop(simulator)
             await stop(receiver)
-    parse(trial / "events.log", "mesh", seed, 1.0, 1, trial)
+    parse(trial / "events.log", topology, seed, rx_ratio, 1, trial)
     metrics = validate(trial, policy)
     (trial / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
     return metrics
@@ -227,8 +247,8 @@ async def run_trial(trial, contiki, seed, policy, scorer, java_home, *, profile=
 
 @contextmanager
 def model_server(args):
-    if not {"jev-gated", "slm-context"}.intersection(args.policies):
-        yield
+    if not {"jev-gated", "slm-context", DYNAMIC_POLICY}.intersection(args.policies):
+        yield None
         return
     with (args.out / "llama-server.log").open("wb") as log, subprocess.Popen([
         str(args.server.resolve()), "-m", str(args.model.resolve()), "-c", "1024", "-t", "4",
@@ -236,7 +256,7 @@ def model_server(args):
     ], stdout=log, stderr=log) as process:
         try:
             wait_server(process, args.model_port)
-            yield
+            yield process
         finally:
             process.terminate()
             try:
@@ -255,7 +275,8 @@ async def main(args):
             scorer = (LocalScorer(args.model_port, trial / "slm-audit.jsonl", capture_timing=True)
                       if policy == "jev-gated" else None)
             print(f"Running pair {repeat}/{args.repeats}, {policy}", flush=True)
-            row = await run_trial(trial, args.contiki, args.seed, policy, scorer, args.java_home)
+            row = await run_trial(trial, args.contiki, args.seed, policy, scorer, args.java_home,
+                                  topology=args.topology)
             paired.append(row)
             print(f"{row['alerts_on_time']}/6 alerts on time, "
                   f"{sum(r['received_during_inference'] for r in row['alerts'])} during real inference, "
@@ -276,6 +297,7 @@ if __name__ == "__main__":
     parser.add_argument("--server", type=Path, default=ROOT / ".cache/llama/llama-b12318/llama-server")
     parser.add_argument("--model-port", type=int, default=8091)
     parser.add_argument("--seed", type=int, default=17)
+    parser.add_argument("--topology", choices=TOPOLOGIES, default="mesh")
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--policies", choices=(*POLICIES, "raw", "rule"), nargs="+", default=POLICIES)
     args = parser.parse_args()
@@ -289,6 +311,7 @@ if __name__ == "__main__":
         "cooja": subprocess.check_output(["git", "-C", args.contiki / "tools/cooja", "rev-parse", "HEAD"],
                                          text=True).strip(),
         "seed": args.seed, "repeats": args.repeats, "policies": args.policies,
+        "topology": args.topology, "monotonic": True,
     }
     if "jev-gated" in args.policies:
         provenance["model_sha256"] = digest(args.model)

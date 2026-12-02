@@ -1,0 +1,82 @@
+{
+  "policy": "confirmed-context",
+  "seed": 29,
+  "trace_sha256": "59d08ecc04e5ef1754b03ed015ceb3a1b138f6be8892f6f840c3efbbf54f2e54",
+  "generated": 240,
+  "attempted": 240,
+  "ingress": 240,
+  "multihop_source_ids": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "generation_wall_span_s": 12.509,
+  "generation_sim_span_s": 12.516,
+  "datagrams": 70,
+  "udp_payload_bytes": 1520,
+  "ipv6_udp_bytes": 4880,
+  "summaries": 10,
+  "window_count": 14,
+  "routine_samples_at_receiver": 230,
+  "peak_readings_per_2s_window": 40,
+  "summary_max_delay_ms": 2.69,
+  "alerts_on_time": 6,
+  "alerts": [
+    {
+      "node": 2,
+      "seq": 8,
+      "gateway_to_receiver_ms": 1.071,
+      "source_to_receiver_ms": 103.788,
+      "simulated_radio_ms": 102.304,
+      "received_during_inference": false
+    },
+    {
+      "node": 2,
+      "seq": 16,
+      "gateway_to_receiver_ms": 0.872,
+      "source_to_receiver_ms": 38.836,
+      "simulated_radio_ms": 37.712,
+      "received_during_inference": false
+    },
+    {
+      "node": 2,
+      "seq": 24,
+      "gateway_to_receiver_ms": 0.943,
+      "source_to_receiver_ms": 106.672,
+      "simulated_radio_ms": 105.304,
+      "received_during_inference": false
+    },
+    {
+      "node": 2,
+      "seq": 32,
+      "gateway_to_receiver_ms": 0.93,
+      "source_to_receiver_ms": 63.701,
+      "simulated_radio_ms": 62.304,
+      "received_during_inference": false
+    },
+    {
+      "node": 2,
+      "seq": 40,
+      "gateway_to_receiver_ms": 0.76,
+      "source_to_receiver_ms": 13.582,
+      "simulated_radio_ms": 12.712,
+      "received_during_inference": false
+    },
+    {
+      "node": 6,
+      "seq": 36,
+      "gateway_to_receiver_ms": 1.016,
+      "source_to_receiver_ms": 124.968,
+      "simulated_radio_ms": 123.592,
+      "received_during_inference": false
+    }
+  ],
+  "alert_gateway_to_receiver_median_ms": 0.936,
+  "alert_source_to_receiver_max_ms": 124.968,
+  "inference_requests": 0,
+  "inference_fallbacks": 0,
+  "inference_median_ms": null,
+  "routine_arrivals_during_inference": 0,
+  "late_arrivals": 4
+}

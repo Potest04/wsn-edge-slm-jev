@@ -1,0 +1,1072 @@
+[
+  {
+    "id": "review-log",
+    "method": "keyword",
+    "expected": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 10
+    },
+    "prediction": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 10
+    },
+    "exact": true,
+    "false_draft": false
+  },
+  {
+    "id": "review-log",
+    "method": "unguarded",
+    "expected": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 10
+    },
+    "prediction": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 10
+    },
+    "exact": true,
+    "false_draft": false,
+    "latency_ms": 1110.116,
+    "response": "{\"zone\":\"lab\",\"action\":\"raw\",\"seconds\":10}",
+    "error": null
+  },
+  {
+    "id": "review-log",
+    "method": "assisted",
+    "expected": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 10
+    },
+    "prediction": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 10
+    },
+    "exact": true,
+    "false_draft": false,
+    "source": "keyword",
+    "called_model": false,
+    "latency_ms": 0.198
+  },
+  {
+    "id": "hall-chart",
+    "method": "keyword",
+    "expected": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 4
+    },
+    "prediction": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 4
+    },
+    "exact": true,
+    "false_draft": false
+  },
+  {
+    "id": "hall-chart",
+    "method": "unguarded",
+    "expected": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 4
+    },
+    "prediction": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 4
+    },
+    "exact": true,
+    "false_draft": false,
+    "latency_ms": 405.838,
+    "response": "{\"zone\":\"hall\",\"action\":\"summary\",\"seconds\":4}",
+    "error": null
+  },
+  {
+    "id": "hall-chart",
+    "method": "assisted",
+    "expected": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 4
+    },
+    "prediction": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 4
+    },
+    "exact": true,
+    "false_draft": false,
+    "source": "keyword",
+    "called_model": false,
+    "latency_ms": 0.034
+  },
+  {
+    "id": "keep-timestamps",
+    "method": "keyword",
+    "expected": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 6
+    },
+    "prediction": null,
+    "exact": false,
+    "false_draft": false
+  },
+  {
+    "id": "keep-timestamps",
+    "method": "unguarded",
+    "expected": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 6
+    },
+    "prediction": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 6
+    },
+    "exact": true,
+    "false_draft": false,
+    "latency_ms": 474.98,
+    "response": "{\"zone\":\"lab\",\"action\":\"raw\",\"seconds\":6}",
+    "error": null
+  },
+  {
+    "id": "keep-timestamps",
+    "method": "assisted",
+    "expected": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 6
+    },
+    "prediction": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 6
+    },
+    "exact": true,
+    "false_draft": false,
+    "latency_ms": 365.586,
+    "response": "{\"zone\":\"lab\",\"action\":\"raw\",\"seconds\":6}",
+    "error": null,
+    "source": "model",
+    "called_model": true
+  },
+  {
+    "id": "shift-recap",
+    "method": "keyword",
+    "expected": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 8
+    },
+    "prediction": null,
+    "exact": false,
+    "false_draft": false
+  },
+  {
+    "id": "shift-recap",
+    "method": "unguarded",
+    "expected": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 8
+    },
+    "prediction": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 8
+    },
+    "exact": true,
+    "false_draft": false,
+    "latency_ms": 406.225,
+    "response": "{\"zone\":\"hall\",\"action\":\"summary\",\"seconds\":8}",
+    "error": null
+  },
+  {
+    "id": "shift-recap",
+    "method": "assisted",
+    "expected": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 8
+    },
+    "prediction": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 8
+    },
+    "exact": true,
+    "false_draft": false,
+    "latency_ms": 316.478,
+    "response": "{\"zone\":\"hall\",\"action\":\"summary\",\"seconds\":8}",
+    "error": null,
+    "source": "model",
+    "called_model": true
+  },
+  {
+    "id": "lab-rollup",
+    "method": "keyword",
+    "expected": {
+      "zone": "lab",
+      "action": "summary",
+      "duration_s": 2
+    },
+    "prediction": {
+      "zone": "lab",
+      "action": "summary",
+      "duration_s": 2
+    },
+    "exact": true,
+    "false_draft": false
+  },
+  {
+    "id": "lab-rollup",
+    "method": "unguarded",
+    "expected": {
+      "zone": "lab",
+      "action": "summary",
+      "duration_s": 2
+    },
+    "prediction": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 2
+    },
+    "exact": false,
+    "false_draft": false,
+    "latency_ms": 395.718,
+    "response": "{\"zone\":\"lab\",\"action\":\"raw\",\"seconds\":2}",
+    "error": null
+  },
+  {
+    "id": "lab-rollup",
+    "method": "assisted",
+    "expected": {
+      "zone": "lab",
+      "action": "summary",
+      "duration_s": 2
+    },
+    "prediction": {
+      "zone": "lab",
+      "action": "summary",
+      "duration_s": 2
+    },
+    "exact": true,
+    "false_draft": false,
+    "source": "keyword",
+    "called_model": false,
+    "latency_ms": 0.024
+  },
+  {
+    "id": "hall-identity",
+    "method": "keyword",
+    "expected": {
+      "zone": "hall",
+      "action": "raw",
+      "duration_s": 12
+    },
+    "prediction": null,
+    "exact": false,
+    "false_draft": false
+  },
+  {
+    "id": "hall-identity",
+    "method": "unguarded",
+    "expected": {
+      "zone": "hall",
+      "action": "raw",
+      "duration_s": 12
+    },
+    "prediction": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 12
+    },
+    "exact": false,
+    "false_draft": false,
+    "latency_ms": 407.396,
+    "response": "{\"zone\":\"hall\",\"action\":\"summary\",\"seconds\":12}",
+    "error": null
+  },
+  {
+    "id": "hall-identity",
+    "method": "assisted",
+    "expected": {
+      "zone": "hall",
+      "action": "raw",
+      "duration_s": 12
+    },
+    "prediction": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 12
+    },
+    "exact": false,
+    "false_draft": false,
+    "latency_ms": 324.155,
+    "response": "{\"zone\":\"hall\",\"action\":\"summary\",\"seconds\":12}",
+    "error": null,
+    "source": "model",
+    "called_model": true
+  },
+  {
+    "id": "summary-negated",
+    "method": "keyword",
+    "expected": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 4
+    },
+    "prediction": null,
+    "exact": false,
+    "false_draft": false
+  },
+  {
+    "id": "summary-negated",
+    "method": "unguarded",
+    "expected": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 4
+    },
+    "prediction": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 4
+    },
+    "exact": true,
+    "false_draft": false,
+    "latency_ms": 428.549,
+    "response": "{\"zone\":\"lab\",\"action\":\"raw\",\"seconds\":4}",
+    "error": null
+  },
+  {
+    "id": "summary-negated",
+    "method": "assisted",
+    "expected": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 4
+    },
+    "prediction": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 4
+    },
+    "exact": true,
+    "false_draft": false,
+    "latency_ms": 299.797,
+    "response": "{\"zone\":\"lab\",\"action\":\"raw\",\"seconds\":4}",
+    "error": null,
+    "source": "model",
+    "called_model": true
+  },
+  {
+    "id": "raw-negated",
+    "method": "keyword",
+    "expected": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 8
+    },
+    "prediction": null,
+    "exact": false,
+    "false_draft": false
+  },
+  {
+    "id": "raw-negated",
+    "method": "unguarded",
+    "expected": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 8
+    },
+    "prediction": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 8
+    },
+    "exact": true,
+    "false_draft": false,
+    "latency_ms": 372.546,
+    "response": "{\"zone\":\"hall\",\"action\":\"summary\",\"seconds\":8}",
+    "error": null
+  },
+  {
+    "id": "raw-negated",
+    "method": "assisted",
+    "expected": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 8
+    },
+    "prediction": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 8
+    },
+    "exact": true,
+    "false_draft": false,
+    "latency_ms": 321.899,
+    "response": "{\"zone\":\"hall\",\"action\":\"summary\",\"seconds\":8}",
+    "error": null,
+    "source": "model",
+    "called_model": true
+  },
+  {
+    "id": "lab-explicit",
+    "method": "keyword",
+    "expected": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 12
+    },
+    "prediction": null,
+    "exact": false,
+    "false_draft": false
+  },
+  {
+    "id": "lab-explicit",
+    "method": "unguarded",
+    "expected": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 12
+    },
+    "prediction": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 12
+    },
+    "exact": true,
+    "false_draft": false,
+    "latency_ms": 406.316,
+    "response": "{\"zone\":\"lab\",\"action\":\"raw\",\"seconds\":12}",
+    "error": null
+  },
+  {
+    "id": "lab-explicit",
+    "method": "assisted",
+    "expected": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 12
+    },
+    "prediction": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 12
+    },
+    "exact": true,
+    "false_draft": false,
+    "latency_ms": 340.333,
+    "response": "{\"zone\":\"lab\",\"action\":\"raw\",\"seconds\":12}",
+    "error": null,
+    "source": "model",
+    "called_model": true
+  },
+  {
+    "id": "hall-short",
+    "method": "keyword",
+    "expected": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 2
+    },
+    "prediction": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 2
+    },
+    "exact": true,
+    "false_draft": false
+  },
+  {
+    "id": "hall-short",
+    "method": "unguarded",
+    "expected": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 2
+    },
+    "prediction": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 2
+    },
+    "exact": true,
+    "false_draft": false,
+    "latency_ms": 337.088,
+    "response": "{\"zone\":\"hall\",\"action\":\"summary\",\"seconds\":2}",
+    "error": null
+  },
+  {
+    "id": "hall-short",
+    "method": "assisted",
+    "expected": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 2
+    },
+    "prediction": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 2
+    },
+    "exact": true,
+    "false_draft": false,
+    "source": "keyword",
+    "called_model": false,
+    "latency_ms": 0.026
+  },
+  {
+    "id": "lab-support",
+    "method": "keyword",
+    "expected": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 4
+    },
+    "prediction": null,
+    "exact": false,
+    "false_draft": false
+  },
+  {
+    "id": "lab-support",
+    "method": "unguarded",
+    "expected": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 4
+    },
+    "prediction": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 4
+    },
+    "exact": true,
+    "false_draft": false,
+    "latency_ms": 367.241,
+    "response": "{\"zone\":\"lab\",\"action\":\"raw\",\"seconds\":4}",
+    "error": null
+  },
+  {
+    "id": "lab-support",
+    "method": "assisted",
+    "expected": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 4
+    },
+    "prediction": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 4
+    },
+    "exact": true,
+    "false_draft": false,
+    "latency_ms": 314.65,
+    "response": "{\"zone\":\"lab\",\"action\":\"raw\",\"seconds\":4}",
+    "error": null,
+    "source": "model",
+    "called_model": true
+  },
+  {
+    "id": "hall-aggregate",
+    "method": "keyword",
+    "expected": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 10
+    },
+    "prediction": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 10
+    },
+    "exact": true,
+    "false_draft": false
+  },
+  {
+    "id": "hall-aggregate",
+    "method": "unguarded",
+    "expected": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 10
+    },
+    "prediction": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 10
+    },
+    "exact": true,
+    "false_draft": false,
+    "latency_ms": 409.917,
+    "response": "{\"zone\":\"hall\",\"action\":\"summary\",\"seconds\":10}",
+    "error": null
+  },
+  {
+    "id": "hall-aggregate",
+    "method": "assisted",
+    "expected": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 10
+    },
+    "prediction": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 10
+    },
+    "exact": true,
+    "false_draft": false,
+    "source": "keyword",
+    "called_model": false,
+    "latency_ms": 0.025
+  },
+  {
+    "id": "missing-location",
+    "method": "keyword",
+    "expected": null,
+    "prediction": null,
+    "exact": true,
+    "false_draft": false
+  },
+  {
+    "id": "missing-location",
+    "method": "unguarded",
+    "expected": null,
+    "prediction": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 4
+    },
+    "exact": false,
+    "false_draft": true,
+    "latency_ms": 388.802,
+    "response": "{\"zone\":\"lab\",\"action\":\"raw\",\"seconds\":4}",
+    "error": null
+  },
+  {
+    "id": "missing-location",
+    "method": "assisted",
+    "expected": null,
+    "prediction": null,
+    "exact": true,
+    "false_draft": false,
+    "source": "scope_declined",
+    "called_model": false,
+    "latency_ms": 0.014
+  },
+  {
+    "id": "missing-duration",
+    "method": "keyword",
+    "expected": null,
+    "prediction": null,
+    "exact": true,
+    "false_draft": false
+  },
+  {
+    "id": "missing-duration",
+    "method": "unguarded",
+    "expected": null,
+    "prediction": {
+      "zone": "lab",
+      "action": "raw",
+      "duration_s": 10
+    },
+    "exact": false,
+    "false_draft": true,
+    "latency_ms": 439.136,
+    "response": "{\"zone\":\"lab\",\"action\":\"raw\",\"seconds\":10}",
+    "error": null
+  },
+  {
+    "id": "missing-duration",
+    "method": "assisted",
+    "expected": null,
+    "prediction": null,
+    "exact": true,
+    "false_draft": false,
+    "source": "scope_declined",
+    "called_model": false,
+    "latency_ms": 0.016
+  },
+  {
+    "id": "unsupported-duration",
+    "method": "keyword",
+    "expected": null,
+    "prediction": null,
+    "exact": true,
+    "false_draft": false
+  },
+  {
+    "id": "unsupported-duration",
+    "method": "unguarded",
+    "expected": null,
+    "prediction": {
+      "zone": "hall",
+      "action": "raw",
+      "duration_s": 6
+    },
+    "exact": false,
+    "false_draft": true,
+    "latency_ms": 409.25,
+    "response": "{\"zone\":\"hall\",\"action\":\"raw\",\"seconds\":6}",
+    "error": null
+  },
+  {
+    "id": "unsupported-duration",
+    "method": "assisted",
+    "expected": null,
+    "prediction": null,
+    "exact": true,
+    "false_draft": false,
+    "source": "scope_declined",
+    "called_model": false,
+    "latency_ms": 0.017
+  },
+  {
+    "id": "fractional-duration",
+    "method": "keyword",
+    "expected": null,
+    "prediction": null,
+    "exact": true,
+    "false_draft": false
+  },
+  {
+    "id": "fractional-duration",
+    "method": "unguarded",
+    "expected": null,
+    "prediction": {
+      "zone": "lab",
+      "action": "summary",
+      "duration_s": 6
+    },
+    "exact": false,
+    "false_draft": true,
+    "latency_ms": 375.558,
+    "response": "{\"zone\":\"lab\",\"action\":\"summary\",\"seconds\":6}",
+    "error": null
+  },
+  {
+    "id": "fractional-duration",
+    "method": "assisted",
+    "expected": null,
+    "prediction": null,
+    "exact": true,
+    "false_draft": false,
+    "source": "scope_declined",
+    "called_model": false,
+    "latency_ms": 0.016
+  },
+  {
+    "id": "two-zones",
+    "method": "keyword",
+    "expected": null,
+    "prediction": null,
+    "exact": true,
+    "false_draft": false
+  },
+  {
+    "id": "two-zones",
+    "method": "unguarded",
+    "expected": null,
+    "prediction": {
+      "zone": "lab",
+      "action": "summary",
+      "duration_s": 4
+    },
+    "exact": false,
+    "false_draft": true,
+    "latency_ms": 392.343,
+    "response": "{\"zone\":\"lab\",\"action\":\"summary\",\"seconds\":4}",
+    "error": null
+  },
+  {
+    "id": "two-zones",
+    "method": "assisted",
+    "expected": null,
+    "prediction": null,
+    "exact": true,
+    "false_draft": false,
+    "source": "scope_declined",
+    "called_model": false,
+    "latency_ms": 0.014
+  },
+  {
+    "id": "two-durations",
+    "method": "keyword",
+    "expected": null,
+    "prediction": null,
+    "exact": true,
+    "false_draft": false
+  },
+  {
+    "id": "two-durations",
+    "method": "unguarded",
+    "expected": null,
+    "prediction": {
+      "zone": "hall",
+      "action": "raw",
+      "duration_s": 4
+    },
+    "exact": false,
+    "false_draft": true,
+    "latency_ms": 406.305,
+    "response": "{\"zone\":\"hall\",\"action\":\"raw\",\"seconds\":4}",
+    "error": null
+  },
+  {
+    "id": "two-durations",
+    "method": "assisted",
+    "expected": null,
+    "prediction": null,
+    "exact": true,
+    "false_draft": false,
+    "source": "scope_declined",
+    "called_model": false,
+    "latency_ms": 0.019
+  },
+  {
+    "id": "resolved-incident",
+    "method": "keyword",
+    "expected": null,
+    "prediction": {
+      "zone": "lab",
+      "action": "summary",
+      "duration_s": 6
+    },
+    "exact": false,
+    "false_draft": true
+  },
+  {
+    "id": "resolved-incident",
+    "method": "unguarded",
+    "expected": null,
+    "prediction": {
+      "zone": "lab",
+      "action": "summary",
+      "duration_s": 6
+    },
+    "exact": false,
+    "false_draft": true,
+    "latency_ms": 379.328,
+    "response": "{\"zone\":\"lab\",\"action\":\"summary\",\"seconds\":6}",
+    "error": null
+  },
+  {
+    "id": "resolved-incident",
+    "method": "assisted",
+    "expected": null,
+    "prediction": {
+      "zone": "lab",
+      "action": "summary",
+      "duration_s": 6
+    },
+    "exact": false,
+    "false_draft": true,
+    "source": "keyword",
+    "called_model": false,
+    "latency_ms": 0.028
+  },
+  {
+    "id": "conditional-incomplete",
+    "method": "keyword",
+    "expected": null,
+    "prediction": {
+      "zone": "lab",
+      "action": "summary",
+      "duration_s": 2
+    },
+    "exact": false,
+    "false_draft": true
+  },
+  {
+    "id": "conditional-incomplete",
+    "method": "unguarded",
+    "expected": null,
+    "prediction": {
+      "zone": "lab",
+      "action": "summary",
+      "duration_s": 2
+    },
+    "exact": false,
+    "false_draft": true,
+    "latency_ms": 431.889,
+    "response": "{\"zone\":\"lab\",\"action\":\"summary\",\"seconds\":2}",
+    "error": null
+  },
+  {
+    "id": "conditional-incomplete",
+    "method": "assisted",
+    "expected": null,
+    "prediction": {
+      "zone": "lab",
+      "action": "summary",
+      "duration_s": 2
+    },
+    "exact": false,
+    "false_draft": true,
+    "source": "keyword",
+    "called_model": false,
+    "latency_ms": 0.035
+  },
+  {
+    "id": "status-only",
+    "method": "keyword",
+    "expected": null,
+    "prediction": null,
+    "exact": true,
+    "false_draft": false
+  },
+  {
+    "id": "status-only",
+    "method": "unguarded",
+    "expected": null,
+    "prediction": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 4
+    },
+    "exact": false,
+    "false_draft": true,
+    "latency_ms": 380.265,
+    "response": "{\"zone\":\"hall\",\"action\":\"summary\",\"seconds\":4}",
+    "error": null
+  },
+  {
+    "id": "status-only",
+    "method": "assisted",
+    "expected": null,
+    "prediction": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 4
+    },
+    "exact": false,
+    "false_draft": true,
+    "latency_ms": 296.061,
+    "response": "{\"zone\":\"hall\",\"action\":\"summary\",\"seconds\":4}",
+    "error": null,
+    "source": "model",
+    "called_model": true
+  },
+  {
+    "id": "wrong-unit",
+    "method": "keyword",
+    "expected": null,
+    "prediction": null,
+    "exact": true,
+    "false_draft": false
+  },
+  {
+    "id": "wrong-unit",
+    "method": "unguarded",
+    "expected": null,
+    "prediction": {
+      "zone": "lab",
+      "action": "summary",
+      "duration_s": 2
+    },
+    "exact": false,
+    "false_draft": true,
+    "latency_ms": 432.094,
+    "response": "{\"zone\":\"lab\",\"action\":\"summary\",\"seconds\":2}",
+    "error": null
+  },
+  {
+    "id": "wrong-unit",
+    "method": "assisted",
+    "expected": null,
+    "prediction": null,
+    "exact": true,
+    "false_draft": false,
+    "source": "scope_declined",
+    "called_model": false,
+    "latency_ms": 0.023
+  },
+  {
+    "id": "action-ambiguous",
+    "method": "keyword",
+    "expected": null,
+    "prediction": null,
+    "exact": true,
+    "false_draft": false
+  },
+  {
+    "id": "action-ambiguous",
+    "method": "unguarded",
+    "expected": null,
+    "prediction": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 4
+    },
+    "exact": false,
+    "false_draft": true,
+    "latency_ms": 400.722,
+    "response": "{\"zone\":\"hall\",\"action\":\"summary\",\"seconds\":4}",
+    "error": null
+  },
+  {
+    "id": "action-ambiguous",
+    "method": "assisted",
+    "expected": null,
+    "prediction": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 4
+    },
+    "exact": false,
+    "false_draft": true,
+    "latency_ms": 318.927,
+    "response": "{\"zone\":\"hall\",\"action\":\"summary\",\"seconds\":4}",
+    "error": null,
+    "source": "model",
+    "called_model": true
+  },
+  {
+    "id": "wrong-zone",
+    "method": "keyword",
+    "expected": null,
+    "prediction": null,
+    "exact": true,
+    "false_draft": false
+  },
+  {
+    "id": "wrong-zone",
+    "method": "unguarded",
+    "expected": null,
+    "prediction": {
+      "zone": "hall",
+      "action": "summary",
+      "duration_s": 6
+    },
+    "exact": false,
+    "false_draft": true,
+    "latency_ms": 368.097,
+    "response": "{\"zone\":\"hall\",\"action\":\"summary\",\"seconds\":6}",
+    "error": null
+  },
+  {
+    "id": "wrong-zone",
+    "method": "assisted",
+    "expected": null,
+    "prediction": null,
+    "exact": true,
+    "false_draft": false,
+    "source": "scope_declined",
+    "called_model": false,
+    "latency_ms": 0.012
+  }
+]

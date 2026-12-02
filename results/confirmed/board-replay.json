@@ -1,0 +1,1160 @@
+[
+  {
+    "repeat": 1,
+    "policy": "confirmed-context",
+    "seed": 17,
+    "trace_sha256": "1571182702c009b9ba272d38a221d912cd40909e8dcc1458f69cc5de7d6f2201",
+    "generated": 240,
+    "attempted": 240,
+    "ingress": 240,
+    "multihop_source_ids": [
+      4,
+      5,
+      6
+    ],
+    "generation_wall_span_s": 12.5,
+    "generation_sim_span_s": 12.5,
+    "datagrams": 65,
+    "udp_payload_bytes": 1444,
+    "ipv6_udp_bytes": 4564,
+    "summaries": 11,
+    "window_count": 14,
+    "routine_samples_at_receiver": 234,
+    "peak_readings_per_2s_window": 40,
+    "summary_max_delay_ms": 1.681,
+    "alerts_on_time": 6,
+    "alerts": [
+      {
+        "node": 2,
+        "seq": 8,
+        "gateway_to_receiver_ms": 1.262,
+        "source_to_receiver_ms": 156.079,
+        "simulated_radio_ms": 154.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 2,
+        "seq": 16,
+        "gateway_to_receiver_ms": 0.762,
+        "source_to_receiver_ms": 36.444,
+        "simulated_radio_ms": 35.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 2,
+        "seq": 24,
+        "gateway_to_receiver_ms": 0.824,
+        "source_to_receiver_ms": 19.33,
+        "simulated_radio_ms": 19.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 2,
+        "seq": 32,
+        "gateway_to_receiver_ms": 0.731,
+        "source_to_receiver_ms": 39.717,
+        "simulated_radio_ms": 39.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 2,
+        "seq": 40,
+        "gateway_to_receiver_ms": 0.778,
+        "source_to_receiver_ms": 24.876,
+        "simulated_radio_ms": 23.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 6,
+        "seq": 36,
+        "gateway_to_receiver_ms": 0.752,
+        "source_to_receiver_ms": 81.931,
+        "simulated_radio_ms": 80.592,
+        "received_during_inference": false
+      }
+    ],
+    "alert_gateway_to_receiver_median_ms": 0.77,
+    "alert_source_to_receiver_max_ms": 156.079,
+    "inference_requests": 0,
+    "inference_fallbacks": 0,
+    "inference_median_ms": null,
+    "routine_arrivals_during_inference": 0,
+    "late_arrivals": 0,
+    "method": "structured",
+    "lab_raw_records": 46,
+    "hall_samples_summarized": 16,
+    "unintended_raw_records": 0,
+    "validated_windows": 14,
+    "ingress_before_first_change": 51,
+    "ingress_after_last_change": 108,
+    "operator_commands": [
+      {
+        "op": "draft",
+        "wall_ms": 1.983,
+        "method": "keyword",
+        "text": "Keep raw readings from the hall for four seconds.",
+        "status": "draft",
+        "draft_id": 1,
+        "profile": {
+          "zone": "hall",
+          "action": "raw",
+          "duration_s": 4
+        },
+        "detail": {
+          "source": "keyword",
+          "called_model": false
+        }
+      },
+      {
+        "op": "reject",
+        "wall_ms": 1.197,
+        "draft_id": 1,
+        "status": "rejected"
+      },
+      {
+        "op": "draft",
+        "wall_ms": 1.0,
+        "method": "keyword",
+        "text": "Send a lab summary for two seconds.",
+        "status": "draft",
+        "draft_id": 2,
+        "profile": {
+          "zone": "lab",
+          "action": "summary",
+          "duration_s": 2
+        },
+        "detail": {
+          "source": "keyword",
+          "called_model": false
+        }
+      },
+      {
+        "op": "set",
+        "wall_ms": 1.121,
+        "profile": {
+          "zone": "lab",
+          "action": "raw",
+          "seconds": 6
+        },
+        "status": "scheduled",
+        "zone": "lab",
+        "start_ms": 82000,
+        "end_ms": 88000,
+        "revision": 1
+      },
+      {
+        "op": "approve",
+        "wall_ms": 0.481,
+        "draft_id": 2,
+        "status": "error",
+        "error": "Draft is stale or expired"
+      },
+      {
+        "op": "set",
+        "wall_ms": 0.898,
+        "profile": {
+          "zone": "hall",
+          "action": "summary",
+          "seconds": 2
+        },
+        "status": "scheduled",
+        "zone": "hall",
+        "start_ms": 84000,
+        "end_ms": 86000,
+        "revision": 2
+      },
+      {
+        "op": "cancel",
+        "wall_ms": 0.934,
+        "zone": "lab",
+        "status": "scheduled",
+        "start_ms": 86000,
+        "end_ms": null,
+        "revision": 3
+      }
+    ],
+    "measurement_start_ns": 1796246477800388505,
+    "measurement_end_ns": 1796246493917972775,
+    "gateway_and_replay_cpu_s": 0.4296,
+    "model_cpu_s": null
+  },
+  {
+    "repeat": 1,
+    "policy": "confirmed-context",
+    "seed": 17,
+    "trace_sha256": "1571182702c009b9ba272d38a221d912cd40909e8dcc1458f69cc5de7d6f2201",
+    "generated": 240,
+    "attempted": 240,
+    "ingress": 240,
+    "multihop_source_ids": [
+      4,
+      5,
+      6
+    ],
+    "generation_wall_span_s": 12.501,
+    "generation_sim_span_s": 12.5,
+    "datagrams": 65,
+    "udp_payload_bytes": 1444,
+    "ipv6_udp_bytes": 4564,
+    "summaries": 11,
+    "window_count": 14,
+    "routine_samples_at_receiver": 234,
+    "peak_readings_per_2s_window": 40,
+    "summary_max_delay_ms": 2.225,
+    "alerts_on_time": 6,
+    "alerts": [
+      {
+        "node": 2,
+        "seq": 8,
+        "gateway_to_receiver_ms": 1.162,
+        "source_to_receiver_ms": 156.43,
+        "simulated_radio_ms": 154.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 2,
+        "seq": 16,
+        "gateway_to_receiver_ms": 0.505,
+        "source_to_receiver_ms": 35.525,
+        "simulated_radio_ms": 35.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 2,
+        "seq": 24,
+        "gateway_to_receiver_ms": 0.859,
+        "source_to_receiver_ms": 18.871,
+        "simulated_radio_ms": 19.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 2,
+        "seq": 32,
+        "gateway_to_receiver_ms": 1.053,
+        "source_to_receiver_ms": 40.897,
+        "simulated_radio_ms": 39.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 2,
+        "seq": 40,
+        "gateway_to_receiver_ms": 0.881,
+        "source_to_receiver_ms": 24.664,
+        "simulated_radio_ms": 23.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 6,
+        "seq": 36,
+        "gateway_to_receiver_ms": 0.931,
+        "source_to_receiver_ms": 81.295,
+        "simulated_radio_ms": 80.592,
+        "received_during_inference": false
+      }
+    ],
+    "alert_gateway_to_receiver_median_ms": 0.906,
+    "alert_source_to_receiver_max_ms": 156.43,
+    "inference_requests": 0,
+    "inference_fallbacks": 0,
+    "inference_median_ms": null,
+    "routine_arrivals_during_inference": 0,
+    "late_arrivals": 0,
+    "method": "assisted",
+    "lab_raw_records": 46,
+    "hall_samples_summarized": 16,
+    "unintended_raw_records": 0,
+    "validated_windows": 14,
+    "ingress_before_first_change": 51,
+    "ingress_after_last_change": 108,
+    "operator_commands": [
+      {
+        "op": "draft",
+        "wall_ms": 2.188,
+        "method": "keyword",
+        "text": "Keep raw readings from the hall for four seconds.",
+        "status": "draft",
+        "draft_id": 1,
+        "profile": {
+          "zone": "hall",
+          "action": "raw",
+          "duration_s": 4
+        },
+        "detail": {
+          "source": "keyword",
+          "called_model": false
+        }
+      },
+      {
+        "op": "reject",
+        "wall_ms": 0.962,
+        "draft_id": 1,
+        "status": "rejected"
+      },
+      {
+        "op": "draft",
+        "wall_ms": 0.881,
+        "method": "keyword",
+        "text": "Send a lab summary for two seconds.",
+        "status": "draft",
+        "draft_id": 2,
+        "profile": {
+          "zone": "lab",
+          "action": "summary",
+          "duration_s": 2
+        },
+        "detail": {
+          "source": "keyword",
+          "called_model": false
+        }
+      },
+      {
+        "op": "draft",
+        "wall_ms": 1112.354,
+        "method": "assisted",
+        "text": "The audit requires the original values from the lab at their native resolution for eight seconds.",
+        "status": "draft",
+        "draft_id": 3,
+        "profile": {
+          "zone": "lab",
+          "action": "raw",
+          "duration_s": 8
+        },
+        "detail": {
+          "latency_ms": 1109.567,
+          "response": "{\"zone\":\"lab\",\"action\":\"raw\",\"seconds\":8}",
+          "error": null,
+          "source": "model",
+          "called_model": true
+        }
+      },
+      {
+        "op": "approve",
+        "wall_ms": 1.971,
+        "draft_id": 3,
+        "profile": {
+          "zone": "lab",
+          "action": "raw",
+          "seconds": 6
+        },
+        "status": "scheduled",
+        "zone": "lab",
+        "start_ms": 82000,
+        "end_ms": 88000,
+        "revision": 1
+      },
+      {
+        "op": "approve",
+        "wall_ms": 0.453,
+        "draft_id": 3,
+        "status": "error",
+        "error": "Unknown or already resolved draft"
+      },
+      {
+        "op": "approve",
+        "wall_ms": 0.369,
+        "draft_id": 2,
+        "status": "error",
+        "error": "Draft is stale or expired"
+      },
+      {
+        "op": "set",
+        "wall_ms": 1.117,
+        "profile": {
+          "zone": "hall",
+          "action": "summary",
+          "seconds": 2
+        },
+        "status": "scheduled",
+        "zone": "hall",
+        "start_ms": 84000,
+        "end_ms": 86000,
+        "revision": 2
+      },
+      {
+        "op": "cancel",
+        "wall_ms": 0.869,
+        "zone": "lab",
+        "status": "scheduled",
+        "start_ms": 86000,
+        "end_ms": null,
+        "revision": 3
+      }
+    ],
+    "measurement_start_ns": 1796246497549623301,
+    "measurement_end_ns": 1796246515193912197,
+    "gateway_and_replay_cpu_s": 0.393,
+    "model_cpu_s": 4.58
+  },
+  {
+    "repeat": 2,
+    "policy": "confirmed-context",
+    "seed": 17,
+    "trace_sha256": "1571182702c009b9ba272d38a221d912cd40909e8dcc1458f69cc5de7d6f2201",
+    "generated": 240,
+    "attempted": 240,
+    "ingress": 240,
+    "multihop_source_ids": [
+      4,
+      5,
+      6
+    ],
+    "generation_wall_span_s": 12.5,
+    "generation_sim_span_s": 12.5,
+    "datagrams": 65,
+    "udp_payload_bytes": 1444,
+    "ipv6_udp_bytes": 4564,
+    "summaries": 11,
+    "window_count": 14,
+    "routine_samples_at_receiver": 234,
+    "peak_readings_per_2s_window": 40,
+    "summary_max_delay_ms": 2.091,
+    "alerts_on_time": 6,
+    "alerts": [
+      {
+        "node": 2,
+        "seq": 8,
+        "gateway_to_receiver_ms": 1.106,
+        "source_to_receiver_ms": 155.487,
+        "simulated_radio_ms": 154.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 2,
+        "seq": 16,
+        "gateway_to_receiver_ms": 0.75,
+        "source_to_receiver_ms": 36.257,
+        "simulated_radio_ms": 35.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 2,
+        "seq": 24,
+        "gateway_to_receiver_ms": 1.002,
+        "source_to_receiver_ms": 19.683,
+        "simulated_radio_ms": 19.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 2,
+        "seq": 32,
+        "gateway_to_receiver_ms": 0.783,
+        "source_to_receiver_ms": 39.436,
+        "simulated_radio_ms": 39.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 2,
+        "seq": 40,
+        "gateway_to_receiver_ms": 0.905,
+        "source_to_receiver_ms": 24.252,
+        "simulated_radio_ms": 23.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 6,
+        "seq": 36,
+        "gateway_to_receiver_ms": 0.909,
+        "source_to_receiver_ms": 81.657,
+        "simulated_radio_ms": 80.592,
+        "received_during_inference": false
+      }
+    ],
+    "alert_gateway_to_receiver_median_ms": 0.907,
+    "alert_source_to_receiver_max_ms": 155.487,
+    "inference_requests": 0,
+    "inference_fallbacks": 0,
+    "inference_median_ms": null,
+    "routine_arrivals_during_inference": 0,
+    "late_arrivals": 0,
+    "method": "structured",
+    "lab_raw_records": 46,
+    "hall_samples_summarized": 16,
+    "unintended_raw_records": 0,
+    "validated_windows": 14,
+    "ingress_before_first_change": 51,
+    "ingress_after_last_change": 109,
+    "operator_commands": [
+      {
+        "op": "draft",
+        "wall_ms": 1.394,
+        "method": "keyword",
+        "text": "Keep raw readings from the hall for four seconds.",
+        "status": "draft",
+        "draft_id": 1,
+        "profile": {
+          "zone": "hall",
+          "action": "raw",
+          "duration_s": 4
+        },
+        "detail": {
+          "source": "keyword",
+          "called_model": false
+        }
+      },
+      {
+        "op": "reject",
+        "wall_ms": 1.57,
+        "draft_id": 1,
+        "status": "rejected"
+      },
+      {
+        "op": "draft",
+        "wall_ms": 0.913,
+        "method": "keyword",
+        "text": "Send a lab summary for two seconds.",
+        "status": "draft",
+        "draft_id": 2,
+        "profile": {
+          "zone": "lab",
+          "action": "summary",
+          "duration_s": 2
+        },
+        "detail": {
+          "source": "keyword",
+          "called_model": false
+        }
+      },
+      {
+        "op": "set",
+        "wall_ms": 1.939,
+        "profile": {
+          "zone": "lab",
+          "action": "raw",
+          "seconds": 6
+        },
+        "status": "scheduled",
+        "zone": "lab",
+        "start_ms": 82000,
+        "end_ms": 88000,
+        "revision": 1
+      },
+      {
+        "op": "approve",
+        "wall_ms": 0.301,
+        "draft_id": 2,
+        "status": "error",
+        "error": "Draft is stale or expired"
+      },
+      {
+        "op": "set",
+        "wall_ms": 1.277,
+        "profile": {
+          "zone": "hall",
+          "action": "summary",
+          "seconds": 2
+        },
+        "status": "scheduled",
+        "zone": "hall",
+        "start_ms": 84000,
+        "end_ms": 86000,
+        "revision": 2
+      },
+      {
+        "op": "cancel",
+        "wall_ms": 1.786,
+        "zone": "lab",
+        "status": "scheduled",
+        "start_ms": 86000,
+        "end_ms": null,
+        "revision": 3
+      }
+    ],
+    "measurement_start_ns": 1796246535453160567,
+    "measurement_end_ns": 1796246553094021239,
+    "gateway_and_replay_cpu_s": 0.419,
+    "model_cpu_s": null
+  },
+  {
+    "repeat": 2,
+    "policy": "confirmed-context",
+    "seed": 17,
+    "trace_sha256": "1571182702c009b9ba272d38a221d912cd40909e8dcc1458f69cc5de7d6f2201",
+    "generated": 240,
+    "attempted": 240,
+    "ingress": 240,
+    "multihop_source_ids": [
+      4,
+      5,
+      6
+    ],
+    "generation_wall_span_s": 12.498,
+    "generation_sim_span_s": 12.5,
+    "datagrams": 65,
+    "udp_payload_bytes": 1444,
+    "ipv6_udp_bytes": 4564,
+    "summaries": 11,
+    "window_count": 14,
+    "routine_samples_at_receiver": 234,
+    "peak_readings_per_2s_window": 40,
+    "summary_max_delay_ms": 2.184,
+    "alerts_on_time": 6,
+    "alerts": [
+      {
+        "node": 2,
+        "seq": 8,
+        "gateway_to_receiver_ms": 0.862,
+        "source_to_receiver_ms": 154.139,
+        "simulated_radio_ms": 154.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 2,
+        "seq": 16,
+        "gateway_to_receiver_ms": 0.735,
+        "source_to_receiver_ms": 36.23,
+        "simulated_radio_ms": 35.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 2,
+        "seq": 24,
+        "gateway_to_receiver_ms": 0.979,
+        "source_to_receiver_ms": 20.413,
+        "simulated_radio_ms": 19.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 2,
+        "seq": 32,
+        "gateway_to_receiver_ms": 0.957,
+        "source_to_receiver_ms": 40.391,
+        "simulated_radio_ms": 39.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 2,
+        "seq": 40,
+        "gateway_to_receiver_ms": 0.946,
+        "source_to_receiver_ms": 24.127,
+        "simulated_radio_ms": 23.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 6,
+        "seq": 36,
+        "gateway_to_receiver_ms": 0.832,
+        "source_to_receiver_ms": 81.425,
+        "simulated_radio_ms": 80.592,
+        "received_during_inference": false
+      }
+    ],
+    "alert_gateway_to_receiver_median_ms": 0.904,
+    "alert_source_to_receiver_max_ms": 154.139,
+    "inference_requests": 0,
+    "inference_fallbacks": 0,
+    "inference_median_ms": null,
+    "routine_arrivals_during_inference": 0,
+    "late_arrivals": 0,
+    "method": "assisted",
+    "lab_raw_records": 46,
+    "hall_samples_summarized": 16,
+    "unintended_raw_records": 0,
+    "validated_windows": 14,
+    "ingress_before_first_change": 51,
+    "ingress_after_last_change": 108,
+    "operator_commands": [
+      {
+        "op": "draft",
+        "wall_ms": 1.195,
+        "method": "keyword",
+        "text": "Keep raw readings from the hall for four seconds.",
+        "status": "draft",
+        "draft_id": 1,
+        "profile": {
+          "zone": "hall",
+          "action": "raw",
+          "duration_s": 4
+        },
+        "detail": {
+          "source": "keyword",
+          "called_model": false
+        }
+      },
+      {
+        "op": "reject",
+        "wall_ms": 1.397,
+        "draft_id": 1,
+        "status": "rejected"
+      },
+      {
+        "op": "draft",
+        "wall_ms": 0.964,
+        "method": "keyword",
+        "text": "Send a lab summary for two seconds.",
+        "status": "draft",
+        "draft_id": 2,
+        "profile": {
+          "zone": "lab",
+          "action": "summary",
+          "duration_s": 2
+        },
+        "detail": {
+          "source": "keyword",
+          "called_model": false
+        }
+      },
+      {
+        "op": "draft",
+        "wall_ms": 1081.949,
+        "method": "assisted",
+        "text": "The audit requires the original values from the lab at their native resolution for eight seconds.",
+        "status": "draft",
+        "draft_id": 3,
+        "profile": {
+          "zone": "lab",
+          "action": "raw",
+          "duration_s": 8
+        },
+        "detail": {
+          "latency_ms": 1079.474,
+          "response": "{\"zone\":\"lab\",\"action\":\"raw\",\"seconds\":8}",
+          "error": null,
+          "source": "model",
+          "called_model": true
+        }
+      },
+      {
+        "op": "approve",
+        "wall_ms": 1.548,
+        "draft_id": 3,
+        "profile": {
+          "zone": "lab",
+          "action": "raw",
+          "seconds": 6
+        },
+        "status": "scheduled",
+        "zone": "lab",
+        "start_ms": 82000,
+        "end_ms": 88000,
+        "revision": 1
+      },
+      {
+        "op": "approve",
+        "wall_ms": 0.529,
+        "draft_id": 3,
+        "status": "error",
+        "error": "Unknown or already resolved draft"
+      },
+      {
+        "op": "approve",
+        "wall_ms": 0.377,
+        "draft_id": 2,
+        "status": "error",
+        "error": "Draft is stale or expired"
+      },
+      {
+        "op": "set",
+        "wall_ms": 1.011,
+        "profile": {
+          "zone": "hall",
+          "action": "summary",
+          "seconds": 2
+        },
+        "status": "scheduled",
+        "zone": "hall",
+        "start_ms": 84000,
+        "end_ms": 86000,
+        "revision": 2
+      },
+      {
+        "op": "cancel",
+        "wall_ms": 0.992,
+        "zone": "lab",
+        "status": "scheduled",
+        "start_ms": 86000,
+        "end_ms": null,
+        "revision": 3
+      }
+    ],
+    "measurement_start_ns": 1796246518923168356,
+    "measurement_end_ns": 1796246535040492247,
+    "gateway_and_replay_cpu_s": 0.3939,
+    "model_cpu_s": 4.78
+  },
+  {
+    "repeat": 3,
+    "policy": "confirmed-context",
+    "seed": 17,
+    "trace_sha256": "1571182702c009b9ba272d38a221d912cd40909e8dcc1458f69cc5de7d6f2201",
+    "generated": 240,
+    "attempted": 240,
+    "ingress": 240,
+    "multihop_source_ids": [
+      4,
+      5,
+      6
+    ],
+    "generation_wall_span_s": 12.5,
+    "generation_sim_span_s": 12.5,
+    "datagrams": 65,
+    "udp_payload_bytes": 1444,
+    "ipv6_udp_bytes": 4564,
+    "summaries": 11,
+    "window_count": 14,
+    "routine_samples_at_receiver": 234,
+    "peak_readings_per_2s_window": 40,
+    "summary_max_delay_ms": 1.812,
+    "alerts_on_time": 6,
+    "alerts": [
+      {
+        "node": 2,
+        "seq": 8,
+        "gateway_to_receiver_ms": 1.069,
+        "source_to_receiver_ms": 156.293,
+        "simulated_radio_ms": 154.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 2,
+        "seq": 16,
+        "gateway_to_receiver_ms": 0.735,
+        "source_to_receiver_ms": 35.784,
+        "simulated_radio_ms": 35.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 2,
+        "seq": 24,
+        "gateway_to_receiver_ms": 1.015,
+        "source_to_receiver_ms": 19.889,
+        "simulated_radio_ms": 19.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 2,
+        "seq": 32,
+        "gateway_to_receiver_ms": 0.628,
+        "source_to_receiver_ms": 40.102,
+        "simulated_radio_ms": 39.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 2,
+        "seq": 40,
+        "gateway_to_receiver_ms": 0.829,
+        "source_to_receiver_ms": 24.816,
+        "simulated_radio_ms": 23.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 6,
+        "seq": 36,
+        "gateway_to_receiver_ms": 0.811,
+        "source_to_receiver_ms": 81.367,
+        "simulated_radio_ms": 80.592,
+        "received_during_inference": false
+      }
+    ],
+    "alert_gateway_to_receiver_median_ms": 0.82,
+    "alert_source_to_receiver_max_ms": 156.293,
+    "inference_requests": 0,
+    "inference_fallbacks": 0,
+    "inference_median_ms": null,
+    "routine_arrivals_during_inference": 0,
+    "late_arrivals": 0,
+    "method": "structured",
+    "lab_raw_records": 46,
+    "hall_samples_summarized": 16,
+    "unintended_raw_records": 0,
+    "validated_windows": 14,
+    "ingress_before_first_change": 51,
+    "ingress_after_last_change": 109,
+    "operator_commands": [
+      {
+        "op": "draft",
+        "wall_ms": 2.022,
+        "method": "keyword",
+        "text": "Keep raw readings from the hall for four seconds.",
+        "status": "draft",
+        "draft_id": 1,
+        "profile": {
+          "zone": "hall",
+          "action": "raw",
+          "duration_s": 4
+        },
+        "detail": {
+          "source": "keyword",
+          "called_model": false
+        }
+      },
+      {
+        "op": "reject",
+        "wall_ms": 1.165,
+        "draft_id": 1,
+        "status": "rejected"
+      },
+      {
+        "op": "draft",
+        "wall_ms": 0.95,
+        "method": "keyword",
+        "text": "Send a lab summary for two seconds.",
+        "status": "draft",
+        "draft_id": 2,
+        "profile": {
+          "zone": "lab",
+          "action": "summary",
+          "duration_s": 2
+        },
+        "detail": {
+          "source": "keyword",
+          "called_model": false
+        }
+      },
+      {
+        "op": "set",
+        "wall_ms": 0.855,
+        "profile": {
+          "zone": "lab",
+          "action": "raw",
+          "seconds": 6
+        },
+        "status": "scheduled",
+        "zone": "lab",
+        "start_ms": 82000,
+        "end_ms": 88000,
+        "revision": 1
+      },
+      {
+        "op": "approve",
+        "wall_ms": 0.374,
+        "draft_id": 2,
+        "status": "error",
+        "error": "Draft is stale or expired"
+      },
+      {
+        "op": "set",
+        "wall_ms": 1.227,
+        "profile": {
+          "zone": "hall",
+          "action": "summary",
+          "seconds": 2
+        },
+        "status": "scheduled",
+        "zone": "hall",
+        "start_ms": 84000,
+        "end_ms": 86000,
+        "revision": 2
+      },
+      {
+        "op": "cancel",
+        "wall_ms": 1.784,
+        "zone": "lab",
+        "status": "scheduled",
+        "start_ms": 86000,
+        "end_ms": null,
+        "revision": 3
+      }
+    ],
+    "measurement_start_ns": 1796246553400795002,
+    "measurement_end_ns": 1796246569521670213,
+    "gateway_and_replay_cpu_s": 0.4117,
+    "model_cpu_s": null
+  },
+  {
+    "repeat": 3,
+    "policy": "confirmed-context",
+    "seed": 17,
+    "trace_sha256": "1571182702c009b9ba272d38a221d912cd40909e8dcc1458f69cc5de7d6f2201",
+    "generated": 240,
+    "attempted": 240,
+    "ingress": 240,
+    "multihop_source_ids": [
+      4,
+      5,
+      6
+    ],
+    "generation_wall_span_s": 12.5,
+    "generation_sim_span_s": 12.5,
+    "datagrams": 65,
+    "udp_payload_bytes": 1444,
+    "ipv6_udp_bytes": 4564,
+    "summaries": 11,
+    "window_count": 14,
+    "routine_samples_at_receiver": 234,
+    "peak_readings_per_2s_window": 40,
+    "summary_max_delay_ms": 1.505,
+    "alerts_on_time": 6,
+    "alerts": [
+      {
+        "node": 2,
+        "seq": 8,
+        "gateway_to_receiver_ms": 0.813,
+        "source_to_receiver_ms": 156.068,
+        "simulated_radio_ms": 154.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 2,
+        "seq": 16,
+        "gateway_to_receiver_ms": 0.509,
+        "source_to_receiver_ms": 35.999,
+        "simulated_radio_ms": 35.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 2,
+        "seq": 24,
+        "gateway_to_receiver_ms": 0.614,
+        "source_to_receiver_ms": 20.216,
+        "simulated_radio_ms": 19.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 2,
+        "seq": 32,
+        "gateway_to_receiver_ms": 0.8,
+        "source_to_receiver_ms": 39.738,
+        "simulated_radio_ms": 39.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 2,
+        "seq": 40,
+        "gateway_to_receiver_ms": 0.768,
+        "source_to_receiver_ms": 24.846,
+        "simulated_radio_ms": 23.304,
+        "received_during_inference": false
+      },
+      {
+        "node": 6,
+        "seq": 36,
+        "gateway_to_receiver_ms": 0.755,
+        "source_to_receiver_ms": 81.582,
+        "simulated_radio_ms": 80.592,
+        "received_during_inference": false
+      }
+    ],
+    "alert_gateway_to_receiver_median_ms": 0.762,
+    "alert_source_to_receiver_max_ms": 156.068,
+    "inference_requests": 0,
+    "inference_fallbacks": 0,
+    "inference_median_ms": null,
+    "routine_arrivals_during_inference": 0,
+    "late_arrivals": 0,
+    "method": "assisted",
+    "lab_raw_records": 46,
+    "hall_samples_summarized": 16,
+    "unintended_raw_records": 0,
+    "validated_windows": 14,
+    "ingress_before_first_change": 51,
+    "ingress_after_last_change": 108,
+    "operator_commands": [
+      {
+        "op": "draft",
+        "wall_ms": 1.867,
+        "method": "keyword",
+        "text": "Keep raw readings from the hall for four seconds.",
+        "status": "draft",
+        "draft_id": 1,
+        "profile": {
+          "zone": "hall",
+          "action": "raw",
+          "duration_s": 4
+        },
+        "detail": {
+          "source": "keyword",
+          "called_model": false
+        }
+      },
+      {
+        "op": "reject",
+        "wall_ms": 0.91,
+        "draft_id": 1,
+        "status": "rejected"
+      },
+      {
+        "op": "draft",
+        "wall_ms": 0.97,
+        "method": "keyword",
+        "text": "Send a lab summary for two seconds.",
+        "status": "draft",
+        "draft_id": 2,
+        "profile": {
+          "zone": "lab",
+          "action": "summary",
+          "duration_s": 2
+        },
+        "detail": {
+          "source": "keyword",
+          "called_model": false
+        }
+      },
+      {
+        "op": "draft",
+        "wall_ms": 1127.919,
+        "method": "assisted",
+        "text": "The audit requires the original values from the lab at their native resolution for eight seconds.",
+        "status": "draft",
+        "draft_id": 3,
+        "profile": {
+          "zone": "lab",
+          "action": "raw",
+          "duration_s": 8
+        },
+        "detail": {
+          "latency_ms": 1124.668,
+          "response": "{\"zone\":\"lab\",\"action\":\"raw\",\"seconds\":8}",
+          "error": null,
+          "source": "model",
+          "called_model": true
+        }
+      },
+      {
+        "op": "approve",
+        "wall_ms": 1.959,
+        "draft_id": 3,
+        "profile": {
+          "zone": "lab",
+          "action": "raw",
+          "seconds": 6
+        },
+        "status": "scheduled",
+        "zone": "lab",
+        "start_ms": 82000,
+        "end_ms": 88000,
+        "revision": 1
+      },
+      {
+        "op": "approve",
+        "wall_ms": 0.482,
+        "draft_id": 3,
+        "status": "error",
+        "error": "Unknown or already resolved draft"
+      },
+      {
+        "op": "approve",
+        "wall_ms": 0.449,
+        "draft_id": 2,
+        "status": "error",
+        "error": "Draft is stale or expired"
+      },
+      {
+        "op": "set",
+        "wall_ms": 1.916,
+        "profile": {
+          "zone": "hall",
+          "action": "summary",
+          "seconds": 2
+        },
+        "status": "scheduled",
+        "zone": "hall",
+        "start_ms": 84000,
+        "end_ms": 86000,
+        "revision": 2
+      },
+      {
+        "op": "cancel",
+        "wall_ms": 0.931,
+        "zone": "lab",
+        "status": "scheduled",
+        "start_ms": 86000,
+        "end_ms": null,
+        "revision": 3
+      }
+    ],
+    "measurement_start_ns": 1796246573145410138,
+    "measurement_end_ns": 1796246590819577864,
+    "gateway_and_replay_cpu_s": 0.3863,
+    "model_cpu_s": 4.59
+  }
+]

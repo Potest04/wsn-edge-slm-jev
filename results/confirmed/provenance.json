@@ -1,0 +1,19 @@
+{
+  "contiki": "4ccd1a3b9e767f168d12ec3df187fe6b7dc736b5",
+  "cooja": "fabff3ee41eeeb6f3de7bd11f7c9cdf0a7d7dfc4",
+  "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "notes_sha256": "532c485ff5d113194215dd186b1fbb3a562112302ff62bde009487775dd52fc0",
+  "methods": [
+    "structured",
+    "keyword",
+    "assisted"
+  ],
+  "topologies": [
+    "mesh",
+    "bottleneck"
+  ],
+  "seeds": [
+    17,
+    29
+  ]
+}

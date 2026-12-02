@@ -12,6 +12,10 @@ NUMBER_WORDS = dict(zip(("two", "four", "six", "eight", "ten", "twelve"), DURATI
 TIME = re.compile(r"\b(2|4|6|8|10|12|two|four|six|eight|ten|twelve)\s*(?:seconds?|secs?|s)\b")
 RAW_TERMS = re.compile(r"\b(raw|individual|unaggregated|sample-by-sample|each reading|every reading|each measurement)\b")
 SUMMARY_TERMS = re.compile(r"\b(summary|summaries|aggregates?|averages?|rollups?)\b")
+SCOPE_TIME = re.compile(
+    r"(?<![\w.+-])(\d+(?:\.\d+)?|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)"
+    r"\s*(seconds?|secs?|s|minutes?|mins?|hours?|hrs?)\b"
+)
 
 SYSTEM = """Convert a building operator note into exactly one JSON object with fields zone, action, seconds.
 Zones are lab and hall. Action raw means keep individual telemetry readings for review.
@@ -92,3 +96,35 @@ def slm_profile(note, port):
         error = type(exc).__name__
     return profile, {"latency_ms": round((time.monotonic_ns() - started) / 1e6, 3),
                      "response": content, "error": error}
+
+
+def explicit_scope(note):
+    """Recognize only a single supported zone and duration before proposing a draft."""
+    note = note.lower()
+    zones = set(re.findall(r"\b(?:lab|hall)\b", note))
+    times = SCOPE_TIME.findall(note)
+    if len(zones) != 1 or len(times) != 1:
+        return None
+    amount, units = times[0]
+    duration = int(amount) if amount.isdecimal() else NUMBER_WORDS.get(amount)
+    if not units.startswith("s") or duration not in DURATIONS:
+        return None
+    return zones.pop(), duration
+
+
+def assisted_profile(note, port):
+    start = time.monotonic_ns()
+    scope = explicit_scope(note)
+    profile, detail = None, {"source": "scope_declined", "called_model": False}
+    if scope:
+        profile = keyword_profile(note)
+        if profile:
+            detail["source"] = "keyword"
+        else:
+            profile, audit = slm_profile(note, port)
+            detail = {**audit, "source": "model", "called_model": True}
+            if profile and (profile.zone, profile.duration_s) != scope:
+                profile = None
+                detail["source"] = "scope_mismatch"
+    detail["latency_ms"] = round((time.monotonic_ns() - start) / 1e6, 3)
+    return profile, detail

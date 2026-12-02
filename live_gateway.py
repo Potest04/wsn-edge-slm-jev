@@ -12,9 +12,9 @@ import time
 
 from cooja import MARKER
 from edge import RAW, SUMMARY, Decision, RawCache, Reading, ambiguous, choose, pack_summary, window_features
+from operator_control import DYNAMIC_POLICY, WINDOW_MS
 
 
-WINDOW_MS = 2000
 MAX_LINE_BYTES = 512
 END = b"\x00"
 POLICIES = ("fixed", "jev-heuristic", "jev-gated")
@@ -36,7 +36,8 @@ def log(handle, event, **fields):
 
 
 class LiveGateway:
-    def __init__(self, policy, receiver_port, audit, scorer=None, profile=None, effective_ms=0):
+    def __init__(self, policy, receiver_port, audit, scorer=None, profile=None, effective_ms=0,
+                 operator=None):
         if policy == "jev-gated" and scorer is None:
             raise ValueError("Gated JEV requires a model scorer")
         self.policy = policy
@@ -45,8 +46,12 @@ class LiveGateway:
         self.scorer = scorer
         self.profile = profile
         self.effective_ms = effective_ms
+        self.operator = operator
+        if policy == DYNAMIC_POLICY and operator is None:
+            raise ValueError("Confirmed context requires an operator controller")
         self.udp = socket.socket(socket.AF_INET6, socket.SOCK_DGRAM)
-        self.cache = RawCache(capacity=20, ttl=75, priority=policy.startswith("jev-") or policy in CONTEXT_POLICIES)
+        priority = policy.startswith("jev-") or policy in (*CONTEXT_POLICIES, DYNAMIC_POLICY)
+        self.cache = RawCache(capacity=20, ttl=75, priority=priority)
         self.windows = defaultdict(list)
         self.generated = {}
         self.received = set()
@@ -58,24 +63,28 @@ class LiveGateway:
         log(self.audit, "send", kind=kind, payload=payload.hex(), **fields)
 
     def read_event(self, line):
-        _, wall_ms, marker = line.split(",", 2)
+        kind, stamp, marker = line.split(",", 2)
         match = MARKER.fullmatch(marker)
         if match is None:
             raise ValueError(f"Invalid collector event {marker!r}")
         sim_us, mote, event, fields = match.groups()
         node, seq, source_seconds, temperature, humidity = map(int, fields.split(","))
-        key, sim_us, wall_ms = (node, seq), int(sim_us), int(wall_ms)
+        key, sim_us, stamp = (node, seq), int(sim_us), int(stamp)
+        monotonic = kind == "MONO"
+        if self.operator:
+            self.operator.advance(sim_us)
         reading_values = source_seconds, temperature, humidity
         if event == "GEN":
             if key in self.generated or int(mote) != node:
                 raise ValueError(f"Inconsistent generation event for {key}")
-            self.generated[key] = sim_us, wall_ms, reading_values
+            self.generated[key] = sim_us, stamp, reading_values
+            timing = {"source_ns": stamp} if monotonic else {"source_wall_ms": stamp}
             log(self.audit, "generated", node=node, seq=seq, sim_us=sim_us,
-                source_wall_ms=wall_ms, temp_centi=temperature)
+                temp_centi=temperature, **timing)
             return
         if event != "RECV" or int(mote) != 1 or key not in self.generated:
             raise ValueError(f"Inconsistent receive event for {key}")
-        sample_us, source_wall_ms, generated_values = self.generated[key]
+        sample_us, source_stamp, generated_values = self.generated[key]
         if reading_values != generated_values or sim_us < sample_us:
             raise ValueError(f"Collector payload or time differs for {key}")
         if key in self.received:
@@ -87,9 +96,13 @@ class LiveGateway:
                           temperature / 100, humidity / 100, zone)
         start_ms = sample_us // (1000 * WINDOW_MS) * WINDOW_MS
         ingress_ns = time.monotonic_ns()
+        if monotonic and not (source_stamp <= stamp <= ingress_ns):
+            raise ValueError(f"Collector and gateway have incompatible elapsed-time clocks for {key}")
+        timing = ({"source_ns": source_stamp, "collector_ns": stamp} if monotonic else
+                  {"source_wall_ms": source_stamp, "collector_wall_ms": stamp})
         log(self.audit, "ingress", node=node, seq=seq, hard=reading.hard_alert,
-            sample_us=sample_us, collector_us=sim_us, source_wall_ms=source_wall_ms,
-            collector_wall_ms=wall_ms, start_ms=start_ms, zone=zone, ingress_ns=ingress_ns)
+            sample_us=sample_us, collector_us=sim_us, start_ms=start_ms, zone=zone,
+            ingress_ns=ingress_ns, **timing)
         if reading.hard_alert:
             self.emit(reading.encode(), "alert", node=node, seq=seq)
         elif self.policy == "raw":
@@ -119,6 +132,12 @@ class LiveGateway:
     def decide(self, window, features, policy):
         count = sum(not r.hard_alert for r in window.readings)
         case = f"live/{window.start_ms}/{window.zone}"
+        if policy == DYNAMIC_POLICY:
+            revision = self.operator.at(window.zone, window.start_ms)
+            if count and revision:
+                action, value = ("forward", 1) if revision.profile.action == "raw" else ("summary", 0)
+                return Decision(action, value, f"revision-{revision.number}", 0.0)
+            policy = "jev-heuristic"
         if policy in CONTEXT_POLICIES:
             profile = self.profile
             if (count and profile and window.zone == profile.zone and
@@ -145,6 +164,8 @@ class LiveGateway:
         if boundary <= self.closed_through or boundary % WINDOW_MS or cutoff_us < boundary * 1000:
             raise ValueError(f"Invalid window boundary {boundary}")
         self.closed_through = boundary
+        if self.operator:
+            self.operator.advance(cutoff_us)
         for key in sorted(key for key in self.windows if key[0] < boundary):
             window = Window(*key, time.monotonic_ns(), cutoff_us, self.windows.pop(key))
             features = window_features(window.readings, window.zone)
@@ -167,12 +188,17 @@ class LiveGateway:
     async def ingest(self, reader):
         while raw := await reader.readline():
             line = raw.decode("ascii").rstrip("\r\n")
-            if line.startswith("EVENT,"):
+            if line.startswith(("EVENT,", "MONO,")):
                 self.read_event(line)
             elif line.startswith("CLOSE,"):
                 _, boundary, cutoff = line.split(",")
                 self.close_windows(int(boundary), int(cutoff))
+            elif line.startswith("CLOCK,"):
+                if self.operator:
+                    self.operator.advance(int(line.split(",", 1)[1]))
             elif line == "DONE" and not self.windows:
+                if self.operator:
+                    self.operator.finished = True
                 return
             else:
                 raise ValueError(f"Unexpected bridge message {line!r}")

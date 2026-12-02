@@ -1,0 +1,12 @@
+{
+  "contiki": "4ccd1a3b9e767f168d12ec3df187fe6b7dc736b5",
+  "cooja": "fabff3ee41eeeb6f3de7bd11f7c9cdf0a7d7dfc4",
+  "seed": 29,
+  "repeats": 1,
+  "policies": [
+    "raw",
+    "jev-heuristic"
+  ],
+  "topology": "mesh",
+  "monotonic": true
+}

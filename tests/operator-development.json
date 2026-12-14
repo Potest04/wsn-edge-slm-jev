@@ -1,0 +1,18 @@
+[
+  {"id":"keep","text":"Please preserve raw lab samples for 8 seconds.","expected":{"zone":"lab","action":"raw","seconds":8}},
+  {"id":"polite","text":"Could you send a hall summary for two seconds?","expected":{"zone":"hall","action":"summary","seconds":2}},
+  {"id":"context","text":"The drill ended. Now send individual hall data for 6 seconds.","expected":{"zone":"hall","action":"raw","seconds":6}},
+  {"id":"requirement","text":"We need lab averages for ten seconds.","expected":{"zone":"lab","action":"summary","seconds":10}},
+  {"id":"separate","text":"For four seconds, transmit lab measurements separately.","expected":{"zone":"lab","action":"raw","seconds":4}},
+  {"id":"per-sample","text":"Keep hall measurements sample by sample for eight seconds.","expected":{"zone":"hall","action":"raw","seconds":8}},
+  {"id":"exclude","text":"Send lab summaries without raw data for six seconds.","expected":{"zone":"lab","action":"summary","seconds":6}},
+  {"id":"instead","text":"Keep raw hall readings instead of averages for 10 seconds.","expected":{"zone":"hall","action":"raw","seconds":10}},
+  {"id":"past","text":"Last night the hall summary was missing for 8 seconds.","expected":{"zone":"none","action":"none","seconds":0}},
+  {"id":"status","text":"Lab network recovered two seconds ago.","expected":{"zone":"none","action":"none","seconds":0}},
+  {"id":"uncertain","text":"We may need individual hall values for 10 seconds.","expected":{"zone":"none","action":"none","seconds":0}},
+  {"id":"condition","text":"Send a lab summary for six seconds if the pump stops.","expected":{"zone":"none","action":"none","seconds":0}},
+  {"id":"choice","text":"Send raw lab data or an average for 4 seconds.","expected":{"zone":"none","action":"none","seconds":0}},
+  {"id":"prohibition","text":"Do not forward individual hall samples for 4 seconds.","expected":{"zone":"none","action":"none","seconds":0}},
+  {"id":"question","text":"Did you save raw lab measurements for six seconds?","expected":{"zone":"none","action":"none","seconds":0}},
+  {"id":"conflict","text":"Send a hall summary and individual readings for 12 seconds.","expected":{"zone":"none","action":"none","seconds":0}}
+]

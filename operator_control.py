@@ -6,8 +6,9 @@ from collections import OrderedDict, defaultdict
 from dataclasses import asdict, dataclass
 import json
 from pathlib import Path
+import time
 
-from operator_context import Profile, assisted_profile, keyword_profile, parse_profile
+from operator_context import Profile, checked_model_draft, local_draft, parse_profile
 
 
 WINDOW_MS = 2000
@@ -116,15 +117,17 @@ class OperatorControl:
             raise ValueError("Expected an operator note of 1–400 characters")
         input_revision = self.revision
         started_us = self.clock_us
-        if method == "keyword":
-            profile, detail = keyword_profile(note), {"source": "keyword", "called_model": False}
-        elif method == "assisted" and self.model_port is not None:
+        if method not in ("keyword", "assisted") or (method == "assisted" and self.model_port is None):
+            raise ValueError("Unavailable drafting method")
+        started_ns = time.monotonic_ns()
+        profile, source = local_draft(note)
+        detail = {"source": source, "called_model": False}
+        if method == "assisted" and source == "needs_model":
             if self.model_lock.locked():
                 raise ValueError("Another assisted draft is running")
             async with self.model_lock:
-                profile, detail = await asyncio.to_thread(assisted_profile, note, self.model_port)
-        else:
-            raise ValueError("Unavailable drafting method")
+                profile, detail = await asyncio.to_thread(checked_model_draft, note, self.model_port)
+        detail["latency_ms"] = round((time.monotonic_ns() - started_ns) / 1e6, 3)
         if self.finished:
             raise ValueError("The simulation ended while drafting")
         if input_revision != self.revision or self.clock_us >= started_us + DRAFT_LIFETIME_US:

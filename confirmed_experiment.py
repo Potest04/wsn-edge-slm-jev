@@ -2,6 +2,7 @@
 
 import argparse
 import asyncio
+from collections import Counter
 from dataclasses import asdict
 import json
 import os
@@ -172,9 +173,79 @@ def evaluate_notes(path, model_port):
     return rows
 
 
+def verify_matched_runs(root, compared):
+    """Compare exact delivered records, allowing for UDP reordering."""
+    if len({r["trace_sha256"] for r in compared}) != 1:
+        raise ValueError("Live methods must receive the same simulated trace")
+    if len({(r["lab_raw_records"], r["hall_samples_summarized"], r["udp_payload_bytes"])
+            for r in compared}) != 1:
+        raise ValueError("Equivalent operator instructions produced different network results")
+    reference = None
+    for row in compared:
+        folder = root / f"{row['topology']}-{row['seed']}-{row['method']}"
+        packets = Counter(r["payload"] for r in read_events(folder / "receiver.jsonl"))
+        if reference is not None and packets != reference:
+            raise ValueError(f"Different UDP payloads for equivalent instructions in {folder.name}")
+        reference = packets
+
+
+def note_summary(rows):
+    summary = {}
+    for method in ("keyword", "unguarded", "assisted"):
+        group = [r for r in rows if r["method"] == method]
+        actionable = [r for r in group if r["expected"] is not None]
+        summary[method] = {
+            "actionable": len(actionable),
+            "correct_profiles": sum(r["exact"] for r in actionable),
+            "non_actionable": len(group) - len(actionable),
+            "false_drafts": sum(r["false_draft"] for r in group),
+            "model_calls": sum(r.get("called_model", method == "unguarded") for r in group),
+            "errors": sum(r.get("error") is not None for r in group),
+        }
+    return summary
+
+
+def compare_notes(baseline, candidate):
+    """Compare complete note runs, matching by method and fixture ID regardless of order."""
+    def load_run(folder):
+        setup = json.loads((folder / "provenance.json").read_text(encoding="utf-8"))
+        rows = json.loads((folder / "note-results.json").read_text(encoding="utf-8"))
+        index = {(r["method"], r["id"]): r for r in rows}
+        ids = {r["id"] for r in rows}
+        expected = {(method, key) for method in ("keyword", "unguarded", "assisted") for key in ids}
+        if not rows or len(index) != len(rows) or index.keys() != expected:
+            raise ValueError(f"Incomplete or duplicated note results in {folder}")
+        if any(r.get("error") for r in rows):
+            raise ValueError(f"Model errors in {folder}")
+        return (setup["notes_sha256"], setup["model_sha256"]), index
+
+    before_inputs, before = load_run(baseline)
+    after_inputs, after = load_run(candidate)
+    if before_inputs != after_inputs or before.keys() != after.keys():
+        raise ValueError("Both runs must use the same fixture, model and note IDs")
+    changes = []
+    for key, old in before.items():
+        new = after[key]
+        if old["expected"] != new["expected"]:
+            raise ValueError(f"Different expected profile for {key}")
+        if old["prediction"] != new["prediction"]:
+            changes.append({"id": new["id"], "method": new["method"], "expected": new["expected"],
+                            "before": old["prediction"], "after": new["prediction"]})
+    return {"before": note_summary(before.values()), "after": note_summary(after.values()),
+            "changed_predictions": changes}
+
+
 async def run_eval(args):
     if args.notes and not args.manual:
-        write_json(args.out / "note-results.json", evaluate_notes(args.notes, args.model_port))
+        rows = evaluate_notes(args.notes, args.model_port)
+        write_json(args.out / "note-results.json", rows)
+        summary = note_summary(rows)
+        write_json(args.out / "note-summary.json", summary)
+        if not rows or any(row["errors"] for row in summary.values()):
+            raise ValueError("Incomplete note evaluation. Inspect note-results.json")
+        if args.notes_only:
+            print(json.dumps(summary, indent=2))
+            return
     runs = []
     for topology in args.topologies:
         for seed in args.seeds:
@@ -209,11 +280,7 @@ async def run_eval(args):
                 compared.append(result)
                 print(f"{method}: {result['lab_raw_records']} lab records, {result['alerts_on_time']} alerts on time",
                       flush=True)
-            if len({r["trace_sha256"] for r in compared}) != 1:
-                raise ValueError("Live methods must receive the same simulated trace")
-            if len({(r["lab_raw_records"], r["hall_samples_summarized"], r["udp_payload_bytes"])
-                    for r in compared}) != 1:
-                raise ValueError("Equivalent operator instructions produced different network results")
+            verify_matched_runs(args.out, compared)
             runs.extend(compared)
     write_json(args.out / "summary.json", runs)
 
@@ -231,9 +298,15 @@ def main():
     parser.add_argument("--topologies", nargs="+", choices=TOPOLOGIES, default=("mesh", "bottleneck"))
     parser.add_argument("--seeds", nargs="+", type=int, default=(17,))
     parser.add_argument("--notes", type=Path)
+    parser.add_argument("--notes-only", action="store_true", help="Evaluate --notes without starting Cooja")
+    parser.add_argument("--compare-notes", type=Path, help="Compare the new --notes run with a prior directory")
     parser.add_argument("--reuse-from", type=Path, help="Reuse complete, revalidated trials from a prior attempt")
     parser.add_argument("--manual", action="store_true", help="Expose the command socket for a single live run")
     args = parser.parse_args()
+    if args.compare_notes and (not args.notes or args.manual):
+        parser.error("--compare-notes requires --notes and cannot use --manual")
+    if args.notes_only and (not args.notes or args.manual or args.reuse_from):
+        parser.error("--notes-only requires --notes and cannot use --manual or --reuse-from")
     if any(len(set(xs)) != len(xs) for xs in (args.methods, args.topologies, args.seeds)):
         parser.error("Use each method, topology, or seed once")
     if args.reuse_from and args.manual:
@@ -242,13 +315,16 @@ def main():
     args.policies = (DYNAMIC_POLICY,) if uses_model else ()
     args.contiki, args.out = args.contiki.resolve(), args.out.resolve()
     args.out.mkdir(parents=True, exist_ok=False)
-    versions = {name: subprocess.check_output(["git", "-C", path, "rev-parse", "HEAD"], text=True).strip()
-                for name, path in (("contiki", args.contiki), ("cooja", args.contiki / "tools/cooja"))}
     hashes = {"model_sha256": digest(args.model)} if uses_model else {}
     if args.notes:
         hashes["notes_sha256"] = digest(args.notes)
-    provenance = {**versions, **hashes, "methods": list(args.methods),
-                  "topologies": list(args.topologies), "seeds": list(args.seeds)}
+    provenance = {**hashes, "parser_sha256": digest(ROOT / "operator_context.py")}
+    if not args.notes_only:
+        provenance["operator_sha256"] = digest(ROOT / "operator_control.py")
+        for name, path in (("contiki", args.contiki), ("cooja", args.contiki / "tools/cooja")):
+            provenance[name] = subprocess.check_output(["git", "-C", path, "rev-parse", "HEAD"],
+                                                       text=True).strip()
+        provenance.update(methods=list(args.methods), topologies=list(args.topologies), seeds=list(args.seeds))
     if args.reuse_from:
         prior = json.loads((args.reuse_from / "provenance.json").read_text(encoding="utf-8"))
         if prior != provenance:
@@ -256,6 +332,8 @@ def main():
     write_json(args.out / "provenance.json", provenance)
     with model_server(args):
         asyncio.run(run_eval(args))
+    if args.compare_notes:
+        write_json(args.out / "note-comparison.json", compare_notes(args.compare_notes, args.out))
 
 
 if __name__ == "__main__":

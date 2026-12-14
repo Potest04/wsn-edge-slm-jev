@@ -16,7 +16,7 @@ The gateway can now change its handling of a zone while Cooja is running. A stru
 - The Unix-domain socket lives in a temporary directory with owner-only access. It accepts one newline-terminated JSON object per connection. Cooja ingress and upstream UDP retain separate paths.
 - `set` is an explicit structured instruction. `draft` proposes a profile and returns an ID. `approve` consumes that ID and optionally accepts corrected fields. `reject` removes the draft. `cancel` schedules a zone to fall back to heuristic JEV.
 - Operator changes apply at the next two-second boundary according to the most recent Cooja clock message. The audit records that clock value and the scheduled boundary. A profile starts inclusively and expires exclusively. The previously approved profile for that zone is superseded. Expiry of a later profile does not revive an older one.
-- A draft expires after ten simulated seconds. A new accepted revision invalidates outstanding drafts, and an inference finishing after an intervening revision is rejected. Repeated approval and approval of a rejected draft fail. One assisted translation may run at a time.
+- A draft expires after ten simulated seconds. A new accepted revision invalidates outstanding drafts, and an inference finishing after an intervening revision is rejected. Repeated approval and approval of a rejected draft fail. One model translation may run at a time. Both drafting methods can resolve clear requests and declines locally while Qwen is busy.
 - The assisted parser first checks that the note names one supported zone and duration. A matching keyword rule supplies the draft when available. Qwen handles remaining phrasing, and its zone and duration must agree with the explicit scope. The draft can still be wrong about intent.
 - A confirmed raw or summary request constrains the action for that zone and interval. Heuristic JEV chooses the action elsewhere. The JEV cost coefficients remain the pilot's modeled coefficients.
 
@@ -26,7 +26,7 @@ At approximately 78.8 simulated seconds, the driver rejects one draft and holds 
 
 The scripted driver uses the same socket as the operator CLI. Its commands simulate intended operator actions for a deterministic comparison. Request latency measures software round trips. It supplies neither human decision time nor a measure of operator effort.
 
-The run fails on mismatched source and receipt payloads, wrong aggregate values, misplaced raw records, unexpected policy revisions, inconsistent definitions of the same window, loss of trace equality within a topology/seed group, or a hard alert arriving after two seconds. A successful result includes commands, timed revisions, matched trace, gateway decisions, and independently captured receipts.
+The run fails on mismatched source and receipt payloads, wrong aggregate values, misplaced raw records, unexpected policy revisions, inconsistent definitions of the same window, loss of trace equality within a topology/seed group, or a hard alert arriving after two seconds. Within each group, the verifier compares the exact UDP payloads and their multiplicities across methods, allowing arrival order to vary. A successful result includes commands, timed revisions, matched trace, gateway decisions, and independently captured receipts.
 
 An initial run failed its pacing check when the host wall clock advanced by roughly one second. A fixed-policy regression run reproduced the failure with the old wall-clock path. New live runs now pace Cooja and measure source-to-receiver elapsed time with the host's monotonic clock. For this configuration, Java's elapsed timestamps and Python's monotonic timestamps share the WSL/Linux host clock. The gateway checks their order at each collector event. Earlier captures still use their original wall-clock fields.
 
@@ -120,3 +120,49 @@ Boyouk, Behnamian, and Dehkordi use language models offline to generate compact 
 Duarte et al. evaluate an adaptive collection framework for smart building network equipment using physical network events. Their controller changes collection frequency based on detected network state. The present workload evaluates temporary requests that switch environmental telemetry granularity and tests what remains available to an upstream operator. [Edge-based network telemetry for smart buildings](https://doi.org/10.3390/computers15110851)
 
 The project's proposed contribution is the controlled end-to-end comparison of correct operator intent, exact raw-record availability, alert timing, and gateway uplink bytes. The [earlier literature comparison](context-experiment.md#prior-work-and-overlap) also covers typed IoT policies from natural language, invalid-instruction benchmarks, and policy-adaptive monitoring. These comparisons define the question tested here. A claim of comprehensive novelty would need a systematic search.
+
+## Operator-note follow-up
+
+A fresh local Qwen run reproduced the archived assisted baseline on the unchanged holdout. The separate [development set](../tests/operator-development.json) contains eight actionable requests and eight negative examples. Each cell below lists correct actionable profiles, false drafts and model calls, in that order. The intermediate comparison reuses the same direct Qwen answers for identical notes to isolate changes to the parser.
+
+| Assisted parser | Development (8 + 8) | Holdout (12 + 12) | Earlier notes (9 + 7) |
+|---|---|---|---|
+| Before | 7 / 8 / 7 | 11 / 4 / 9 | 9 / 3 / 6 |
+| Request intent check, replay | 7 / 0 / 4 | 11 / 0 / 7 | 9 / 0 / 3 |
+| Explicit exclusions and separate samples, fresh Qwen | 8 / 0 / 0 | 12 / 0 / 3 | 9 / 0 / 2 |
+
+On the 24-note holdout, keyword-only correct profiles rose from 5 to 9 and its false drafts fell from 2 to 0. Direct Qwen stayed at 10 correct profiles and 12 false drafts. The final assisted evaluation resolved nine actionable cases locally and used Qwen for the other three. Total assisted parsing time for all 24 notes was 2.98 s before and 1.00 s after in one local comparison. This timing includes no operator review. The model was already loaded and the direct Qwen comparison ran before each assisted parse, so prompt caching may affect timings.
+
+The shared intent check requires a request cue and declines tentative language, unresolved choices and stand-alone prohibitions before either drafting path. A decline creates no approvable draft. The holdout failures were already known and informed the work. These are regression measurements on hand-written fixtures.
+
+The next change recognizes wording for separate samples and distinguishes explicit exclusions from requested actions. A further seven-case development check found that historical commands, compound durations, and lists under a prohibition could still generate keyword drafts. All seven now decline before model inference. This English grammar is deliberately conservative. A valid shorthand without a request cue can be declined, and unfamiliar wording can still be misread. The operator can use structured entry when that happens.
+
+The second [development challenge](../tests/operator-challenge.json) tested requests beyond the next-window API. Before the timing and scope checks, seven of eight actionable requests were correct and all eight negative cases generated drafts. After the change, all eight positives were correct and all eight negatives declined. Historical lookups, delayed starts and durations attached only to background events cannot be represented by the current control protocol. The check also covers reported or canceled instructions and several common unsupported locations. These examples do not cover every way to name a location or time interval.
+
+The original model lock refused both a local draft and a local decline while a translation was in flight. Moving the deterministic step ahead of the lock allowed both to complete in the concurrency test. A second model request remains blocked. Approving the local draft invalidates the outstanding model result. A separate timeout test checks a 32 °C reading arriving after its window closed. It reaches the UDP send path while inference is blocked, then the next ordinary window uses heuristic JEV.
+
+The unit suite also checks 648 positive and 1,296 negative wording variants across both supported zones, both actions, the six durations, three time representations, case and spacing. These are variations of nine templates and serve as regression checks. They do not constitute independent operator observations.
+
+The three mesh/17 live methods matched the archived trace and exact UDP payloads. After moving the lock, four assisted reruns across mesh and bottleneck with seeds 17 and 29 also matched the corresponding archived traces and received payloads. All 183 requested lab records arrived. All 24 alerts met the two-second deadline, with a maximum elapsed time of 154.943 ms.
+
+An additional [transfer fixture](../tests/operator-transfer.json) was written after the first two development sets. On these 16 notes, the original assisted parser got seven of eight actionable profiles right and offered eight false drafts. The first transfer evaluation got all eight actions right with two false drafts. One was a report about a prior command and one referred to a preceding interval. Both mistakes came from local matching. Subsequent development checks cover reported speech and retrospective time modifiers. The regression rerun produced eight correct profiles and zero false drafts. The first transfer result is the more informative measure for unfamiliar wording because we had seen the errors by the rerun.
+
+A mesh/17 assisted run after that change matched the archived trace and received payloads again. It delivered 46 requested lab records, represented 16 hall samples in the summary, and delivered six alerts within 155.3 ms. This timed test used simulated motes and a local UDP receiver. The scripted request exercised Qwen, editing through the operator protocol, duplicate approval rejection and scheduled fallback.
+
+An interrupted HTTP response previously raised an uncaught `IncompleteRead` in both model clients. A local test server now exercises this by closing the connection before sending the advertised body length. Operator drafting declines the request without changing the revision. The telemetry scorer records the failure and uses the same value and forwarding action as heuristic JEV.
+
+After the HTTP fix, the complete 30-test suite passed in Ubuntu. A fresh mesh/17 assisted run and a separate gated telemetry run each reproduced their own archived source trace and exact received payloads. The assisted run sent 1,444 payload bytes and its slowest alert arrived in 154.628 ms. Gated telemetry sent 741 bytes and its slowest alert arrived in 155.262 ms. Four of its six alerts arrived during real model inference. These are regression checks for two different tasks. Only the assisted run requested detailed lab data.
+
+### Repeat the comparison
+
+For parser-only runs, use a fresh output directory per fixture. Each run saves predictions, errors, counts, and hashes for the notes, parser and model. The command exits unsuccessfully on model errors so a service outage cannot be mistaken for successful abstention. Live reuse also checks parser and operator control hashes and therefore requires a fresh run for archives created before these fields existed.
+
+```bash
+python3 confirmed_experiment.py --notes-only --notes tests/operator-development.json --out .cache/notes-dev
+python3 confirmed_experiment.py --notes-only --notes tests/operator-challenge.json --out .cache/notes-challenge
+python3 confirmed_experiment.py --notes-only --notes tests/operator-transfer.json --out .cache/notes-transfer
+python3 confirmed_experiment.py --notes-only --notes tests/operator-holdout.json \
+  --out .cache/notes-check --compare-notes results/confirmed
+```
+
+`note-comparison.json` includes the before and after counts and each changed prediction. The comparison checks the model and fixture hashes, matches results by method and note ID, and rejects duplicate rows, missing methods, inconsistent labels and model errors. Check direct Qwen predictions separately when attributing differences to parser logic. For the holdout comparison, direct Qwen predictions matched across versions.

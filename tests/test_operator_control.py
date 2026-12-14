@@ -1,15 +1,68 @@
 import asyncio
+import json
+from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import patch
 
 from operator_context import explicit_scope
-from operator_control import OperatorControl
+from operator_control import OperatorControl, send_command
 
 
 NOTE = "Send raw lab readings for six seconds."
 
 
 class OperatorControlTests(unittest.IsolatedAsyncioTestCase):
+    @unittest.skipUnless(hasattr(asyncio, "start_unix_server"), "Operator socket requires Unix")
+    async def test_socket_decline_does_not_replace_an_existing_draft(self):
+        with tempfile.TemporaryDirectory() as stage:
+            path = Path(stage) / "operator" / "control.sock"
+            async with await self.control.serve(path):
+                draft = await send_command(path, {"op": "draft", "method": "assisted", "text": NOTE})
+                declined = await send_command(path, {"op": "draft", "method": "assisted",
+                                                      "text": "Don’t send hall summaries for two seconds."})
+                self.assertEqual(declined["status"], "declined")
+                self.assertNotIn("draft_id", declined)
+                self.assertEqual((await send_command(path, {"op": "status"}))["revision"], 0)
+                self.assertIsNone(self.control.at("lab", 82_000))
+                approve = {"op": "approve", "draft_id": draft["draft_id"]}
+                self.assertEqual((await send_command(path, approve))["status"], "scheduled")
+                self.assertEqual((await send_command(path, approve))["status"], "error")
+                self.assertEqual(self.control.at("lab", 82_000).profile.action, "raw")
+                self.assertIsNone(self.control.at("hall", 82_000))
+
+    async def test_development_requests_preserve_exact_profiles_until_approval(self):
+        fixture = Path(__file__).with_name("operator-development.json")
+        for case in json.loads(fixture.read_text(encoding="utf-8")):
+            expected = case["expected"]
+            if expected["action"] == "none":
+                continue
+            for method in ("assisted", "keyword"):
+                with self.subTest(case=case["id"], method=method):
+                    answer = await self.control.dispatch(
+                        {"op": "draft", "method": method, "text": case["text"]})
+                    self.assertEqual(answer["profile"], {"zone": expected["zone"],
+                                                         "action": expected["action"],
+                                                         "duration_s": expected["seconds"]})
+                    self.assertIsNone(self.control.at(expected["zone"], 82_000))
+        self.assertEqual(self.control.revision, 0)
+
+    async def test_declined_notes_cannot_create_a_draft_or_change_policy(self):
+        fixture = Path(__file__).with_name("operator-development.json")
+        with patch("operator_context.slm_profile") as model:
+            for case in json.loads(fixture.read_text(encoding="utf-8")):
+                if case["expected"]["action"] != "none":
+                    continue
+                for method in ("assisted", "keyword"):
+                    with self.subTest(case=case["id"], method=method):
+                        result = await self.control.dispatch(
+                            {"op": "draft", "method": method, "text": case["text"]})
+                        self.assertEqual(result["status"], "declined")
+                        self.assertNotIn("draft_id", result)
+            model.assert_not_called()
+        self.assertFalse(self.control.drafts)
+        self.assertEqual(self.control.revision, 0)
+
     async def asyncSetUp(self):
         self.audit = []
         self.control = OperatorControl(lambda event, **fields: self.audit.append((event, fields)), 8091)
@@ -66,9 +119,19 @@ class OperatorControlTests(unittest.IsolatedAsyncioTestCase):
             return None, {"source": "model"}
 
         with patch("operator_control.asyncio.to_thread", side_effect=delayed):
-            task = asyncio.create_task(self.control.dispatch({"op": "draft", "method": "assisted", "text": NOTE}))
+            command = {"op": "draft", "method": "assisted",
+                       "text": "Preserve original hall values at native resolution for four seconds."}
+            task = asyncio.create_task(self.control.dispatch(command))
             await asyncio.wait_for(started.wait(), 1)
-            await self.control.dispatch({"op": "cancel", "zone": "lab"})
+            with self.assertRaisesRegex(ValueError, "Another assisted"):
+                await self.control.dispatch(command)
+            refusal = await self.control.dispatch({**command, "text": "Maybe send a lab summary for two seconds."})
+            self.assertEqual(refusal["status"], "declined")
+            draft = await self.control.dispatch({**command, "text": NOTE})
+            self.assertEqual(draft["status"], "draft")
+            self.assertFalse(draft["detail"]["called_model"])
+            self.assertEqual(self.control.revision, 0)
+            await self.control.dispatch({"op": "approve", "draft_id": draft["draft_id"]})
             completed.set()
             with self.assertRaisesRegex(ValueError, "changed"):
                 await task

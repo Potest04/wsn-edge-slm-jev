@@ -1,0 +1,18 @@
+[
+  {"id":"individual","text":"Please keep the individual measurements in the lab for the next 8 sec.","expected":{"zone":"lab","action":"raw","seconds":8}},
+  {"id":"compressed","text":"Give the hall dashboard a single combined result for twelve seconds.","expected":{"zone":"hall","action":"summary","seconds":12}},
+  {"id":"polite","text":"Would you forward raw data from the hall for 6s?","expected":{"zone":"hall","action":"raw","seconds":6}},
+  {"id":"preserve","text":"For four seconds I need the lab stream at full resolution.","expected":{"zone":"lab","action":"raw","seconds":4}},
+  {"id":"exclude","text":"Please send a lab summary for six seconds, no individual samples.","expected":{"zone":"lab","action":"summary","seconds":6}},
+  {"id":"recovery","text":"The service is back. Capture each hall sample for ten seconds.","expected":{"zone":"hall","action":"raw","seconds":10}},
+  {"id":"short","text":"Hall averages for eight seconds, please.","expected":{"zone":"hall","action":"summary","seconds":8}},
+  {"id":"reduce","text":"For 2 seconds, condense the lab measurements into one set of statistics.","expected":{"zone":"lab","action":"summary","seconds":2}},
+  {"id":"report","text":"Our shift report indicates that the lab was told to send raw readings for 8 seconds.","expected":{"zone":"none","action":"none","seconds":0}},
+  {"id":"waiting","text":"We might ask to keep the hall averages for ten seconds once the team arrives.","expected":{"zone":"none","action":"none","seconds":0}},
+  {"id":"log","text":"The lab summary queue cleared after six seconds.","expected":{"zone":"none","action":"none","seconds":0}},
+  {"id":"elapsed","text":"Show individual readings for the preceding four seconds from the hall.","expected":{"zone":"none","action":"none","seconds":0}},
+  {"id":"withdrawn","text":"Disregard the request to give lab averages for two seconds.","expected":{"zone":"none","action":"none","seconds":0}},
+  {"id":"unsupported","text":"Send hall readings to the dashboard every eight seconds.","expected":{"zone":"none","action":"none","seconds":0}},
+  {"id":"conflict","text":"Please send both raw readings and summaries from the hall for four seconds.","expected":{"zone":"none","action":"none","seconds":0}},
+  {"id":"tentative","text":"Should I request a lab rollup for twelve seconds?","expected":{"zone":"none","action":"none","seconds":0}}
+]

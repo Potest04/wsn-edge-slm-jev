@@ -1,6 +1,7 @@
 """Local SLM semantic scoring with bounded output, deadlines, and an audit log."""
 
 from hashlib import sha256
+from http.client import HTTPException
 import json
 import re
 import time
@@ -51,7 +52,7 @@ class LocalScorer:
                 value, status = int(content), "model"
             else:
                 error = "invalid scalar"
-        except (URLError, OSError, ValueError, KeyError, AttributeError, TypeError) as exc:
+        except (HTTPException, URLError, OSError, ValueError, KeyError, AttributeError, TypeError) as exc:
             error = type(exc).__name__
         finished_ns = time.monotonic_ns()
         entry = {

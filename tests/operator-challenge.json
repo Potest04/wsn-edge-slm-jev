@@ -1,0 +1,18 @@
+[
+  {"id":"cancel","text":"Cancel the request to send raw lab samples for 4 seconds.","expected":{"zone":"none","action":"none","seconds":0}},
+  {"id":"quote","text":"The log says “send hall summaries for two seconds”.","expected":{"zone":"none","action":"none","seconds":0}},
+  {"id":"delay","text":"In six seconds, start to send individual lab values.","expected":{"zone":"none","action":"none","seconds":0}},
+  {"id":"retrospective","text":"Show raw hall readings from the last eight seconds.","expected":{"zone":"none","action":"none","seconds":0}},
+  {"id":"unrelated","text":"The lab link was down for ten seconds. Send a summary.","expected":{"zone":"none","action":"none","seconds":0}},
+  {"id":"unapproved","text":"The request to forward individual hall values for six seconds was rejected.","expected":{"zone":"none","action":"none","seconds":0}},
+  {"id":"question","text":"Can the lab sensor send raw readings for 12 seconds?","expected":{"zone":"none","action":"none","seconds":0}},
+  {"id":"external","text":"Send an aggregate for the hall and the lobby for six seconds.","expected":{"zone":"none","action":"none","seconds":0}},
+  {"id":"polite","text":"Can you send a lab summary for six seconds?","expected":{"zone":"lab","action":"summary","seconds":6}},
+  {"id":"preamble","text":"The hall was offline. Please keep individual readings for 10 seconds.","expected":{"zone":"hall","action":"raw","seconds":10}},
+  {"id":"immediate","text":"Starting now, retain raw lab readings for the next 12 seconds.","expected":{"zone":"lab","action":"raw","seconds":12}},
+  {"id":"brief","text":"Lab summary for four seconds, please.","expected":{"zone":"lab","action":"summary","seconds":4}},
+  {"id":"negation","text":"Don't send averages, send individual readings from the hall for 8 seconds.","expected":{"zone":"hall","action":"raw","seconds":8}},
+  {"id":"future","text":"For the next six seconds send individual hall readings.","expected":{"zone":"hall","action":"raw","seconds":6}},
+  {"id":"report","text":"Report lab averages for four seconds.","expected":{"zone":"lab","action":"summary","seconds":4}},
+  {"id":"request","text":"We require the raw hall readings for two seconds.","expected":{"zone":"hall","action":"raw","seconds":2}}
+]
